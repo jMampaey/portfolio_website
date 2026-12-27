@@ -192,6 +192,7 @@ p {
 /* ===== 12 COLUMN FLEXBOX SYSTEM ===== */
 .container {
     max-width: 1440px;
+    min-width: 0;
     margin: 0 auto;
     padding: 0 112px;
     display: flex;
@@ -747,6 +748,149 @@ body.show-grid .debug-grid::after {
     color: var(--lightest-orange);
     line-height: 2.6rem;
     margin: 0;
+}
+
+/* Blog post article: a single reading column, not the paired
+   text+image/text+code layout used on the project pages. */
+.post-content {
+    background-color: var(--green);
+    width: 100%;
+    max-width: 900px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 64px 80px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.post-content .post-lede {
+    font-size: 2.2rem;
+    font-style: italic;
+    line-height: 3.2rem;
+    color: var(--lightest-orange);
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 245, 233, 0.15);
+}
+
+.post-content h2 {
+    font-family: var(--font-secondary);
+    font-size: 2.8rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--lightest-orange);
+    margin: 32px 0 0;
+}
+
+.post-content h2::before {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 4px;
+    border-radius: 2px;
+    background-color: var(--cta-orange);
+    margin-bottom: 20px;
+}
+
+.post-content h3 {
+    font-family: var(--font-secondary);
+    font-size: 2.2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--lightest-orange);
+    margin: 16px 0 0;
+}
+
+.post-content p {
+    font-family: var(--font-primary);
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--light-orange);
+    line-height: 2.8rem;
+    margin: 0;
+}
+
+.post-content .post-takeaway {
+    background-color: var(--darkest-green);
+    border-left: 4px solid var(--cta-orange);
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px;
+}
+
+.post-content .post-takeaway strong {
+    color: var(--cta-orange);
+}
+
+.post-content ul {
+    list-style: disc;
+    margin: 0;
+    padding-left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.post-content li {
+    font-family: var(--font-primary);
+    font-size: 1.8rem;
+    color: var(--light-orange);
+    line-height: 2.6rem;
+}
+
+.post-content code {
+    font-family: var(--font-primary);
+    font-size: 0.95em;
+    color: var(--lightest-orange);
+}
+
+.post-content img,
+.post-content video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 2px solid var(--darkest-green);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.post-content figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.post-content figcaption {
+    font-family: var(--font-primary);
+    font-size: 1.4rem;
+    font-style: italic;
+    text-align: center;
+    color: var(--light-orange);
+    opacity: 0.8;
+}
+
+.post-content .post-inline-diagram {
+    max-width: 480px;
+    margin: 0 auto;
+    background-color: var(--lightest-orange);
+    padding: 24px;
+    border-color: var(--lightest-orange);
+    box-shadow: none;
+}
+
+.post-content .code-card {
+    flex: none;
+    min-width: 0;
+    background-color: var(--darkest-green);
+    border-radius: 12px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.post-content .code-card .code-block {
+    border-radius: 12px;
+    overflow-x: auto;
 }
 
 .project-features-section {
@@ -1505,11 +1649,13 @@ body.show-grid .debug-grid::after {
 
 .blog-cards {
     display: flex;
+    flex-wrap: wrap;
     gap: 24px;
 }
 
 .blog-card {
-    flex: 1;
+    flex: 1 1 calc(50% - 12px);
+    min-width: 280px;
     background-color: var(--dark-green);
     border-radius: 16px;
     overflow: hidden;
@@ -1553,6 +1699,14 @@ body.show-grid .debug-grid::after {
     margin-bottom: 8px;
 }
 
+.blog-card-meta {
+    font-family: var(--font-primary);
+    font-size: 1.4rem;
+    color: var(--light-orange);
+    opacity: 0.75;
+    margin-bottom: 12px;
+}
+
 .blog-card-tags {
     display: flex;
     align-items: center;
@@ -1587,6 +1741,7 @@ body.show-grid .debug-grid::after {
     background: none;
     border: none;
     cursor: pointer;
+    text-decoration: none;
     color: var(--light-orange);
     font-family: var(--font-secondary);
     font-size: 2rem;
@@ -1797,6 +1952,10 @@ body.show-grid .debug-grid::after {
 
     .legal-content {
         padding: 24px;
+    }
+
+    .post-content {
+        padding: 32px 24px;
     }
 
 

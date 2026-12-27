@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Three lessons from building BlendMotion, a framework-agnostic C++ animation blending library: start simple, separate concerns, layer complexity.">
+    <title>Animation Blending | Jesse Mampaey</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/icons/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../assets/vendor/prism/prism-tomorrow.min.css">
+</head>
+
+<body>
+    <section class="project-hero debug-grid">
+        <video class="project-hero-video project-hero-video--blendmotion" autoplay loop muted playsinline poster="../assets/videos/projects/blendmotion/hero-poster.webp">
+            <source src="../assets/videos/projects/blendmotion/hero-web.mp4" type="video/mp4">
+        </video>
+        <nav class="main-nav main-nav--transparent">
+            <div class="container">
+                <a href="../index.html" class="nav-logo col-6">Jesse Mampaey</a>
+                <button class="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                    <span class="nav-hamburger-label">
+                        <span class="nav-hamburger-label-text nav-hamburger-label-text--menu">Menu</span>
+                        <span class="nav-hamburger-label-text nav-hamburger-label-text--close">Close</span>
+                    </span>
+                </button>
+                <ul class="nav-links col-6">
+                    <li>
+                        <a href="../projects.html">
+                            <img src="../assets/images/icons/x-button.svg" alt="" class="nav-icon">
+                            Projects
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../index.html#about">
+                            <img src="../assets/images/icons/square-button.svg" alt="" class="nav-icon">
+                            About
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../blog.html">
+                            <img src="../assets/images/icons/triangle-button.svg" alt="" class="nav-icon">
+                            Blog
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#contact">
+                            <img src="../assets/images/icons/circle-button.svg" alt="" class="nav-icon">
+                            Contact
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="project-hero-content">
+            <div class="project-hero-card">
+                <h2>Animation Blending</h2>
+                <div class="project-tags">
+                    <div class="project-tag">C++</div>
+                    <div class="project-tag">Animation</div>
+                    <div class="project-tag">Architecture</div>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Published</span>
+                    <span class="info-separator"></span>
+                    <span class="info-value">16 January 2026</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Read time</span>
+                    <span class="info-separator"></span>
+                    <span class="info-value">~12 minutes</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="recent-work-wrapper noise recent-work-wrapper--flush">
+        <div class="container">
+            <div class="post-content">
+                <p class="post-lede">
+                    This character is simultaneously running 4 different state machines with bone masking, blending between locomotion while playing distinct upper and lower body animations - all powered by a custom animation system built from scratch. Building this taught me 3 critical lessons: start simple, separate your concerns and layer your complexity.
+                </p>
+
+                <h2>Why this is hard (and worth doing right)</h2>
+                <p>
+                    Animation systems are deceptively complex. On the surface, they're just "play animation A, blend to animation B" - but production systems need to handle simultaneous animations across different body parts, smooth transitions between states, dynamic blending based on movement speed, and all of this while maintaining 60fps. Get the math wrong and you see pops and jitters. Get the architecture wrong and adding new features becomes a nightmare of tangled dependencies.
+                </p>
+                <p>
+                    I approached this by splitting the problem in two: BlendMotion handles pure animation mathematics - skeleton hierarchies, pose blending, bone transformations - with zero engine dependencies. The game engine handles integration - loading assets, managing components, rendering debug visualizations. This separation meant I could test BlendMotion independently, swap engines if needed, and reason about each system in isolation.
+                </p>
+
+                <h2>Lesson 1 &mdash; Start simple, build the foundation right</h2>
+                <p>
+                    I didn't start with 4 state machines and bone masking. I started with: "Can I load a skeleton and play one animation?" That's it. No blending, no transitions, no layers - just parse the data, evaluate poses at time T, and apply transforms to bones.
+                </p>
+                <p>
+                    This sounds obvious, but it's tempting to architect for the complex system you want rather than the simple system you need first. I've seen projects (including my own earlier attempts) collapse under the weight of premature abstraction - designing for "what if we need 10 blend layers?" before proving you can blend 2 poses correctly.
+                </p>
+                <p>
+                    The BlendMotion API reflects this philosophy. Here's the entire foundation for simple playback, with the ‘Animator’ component handling this path while entities needing complex behavior add an ‘AnimationController’ component that takes over with state machines.
+                </p>
+                <div class="code-card">
+                    <div class="code-block">
+                        <button class="copy-code-button">Copy</button>
+                        <pre><code class="language-cpp">// Animator component - just tracks current animation and playback state
+Animator animator;
+animator.currentAnimation = walkAnimation;
+animator.animationState.Play(walkAnimation->GetAnimationClip().get(), /*loop=*/true);
+
+// Each frame: update time and evaluate pose
+animator.animationState.Update(deltaTime);
+AnimationEvaluationResult result;
+AnimationEvaluator::Evaluate(*skeleton, animator.animationState, result);
+
+// Apply the final bone matrices
+animator.boneMatrices = result.boneMatrices;</code></pre>
+                    </div>
+                </div>
+                <p class="post-takeaway">
+                    <strong>The takeaway:</strong> Nail single animation playback before touching blending. Nail two-pose blending before building blend spaces. Nail blend spaces before adding state machines. Rush the foundation and you'll spend more time debugging basics than building features.
+                </p>
+
+                <h2>Lesson 2 &mdash; Separation of concerns isn't optional</h2>
+                <p>
+                    The moment I decided to split BlendMotion from the game engine, the project transformed from "my animation system" into "a reusable animation library." This wasn't just good architecture - it was a forcing function that made every design decision better.
+                </p>
+                <p>
+                    BlendMotion is pure animation mathematics: skeletons, poses, blending algorithms, and state machines. No OpenGL, no file handling, no engine components. The game engine handles everything else - loading GLTF files, managing ‘Animator’ components, rendering debug visualizations, handling input - and uses BlendMotion as a library, just like it uses GLM for math or EnTT for the ECS.
+                </p>
+                <figure>
+                    <img class="post-inline-diagram" src="../assets/images/blog/animation-blending/architecture-diagram.webp" alt="Diagram showing the game engine calling Evaluate on BlendMotion, which returns transformed bones" width="401" height="122" loading="lazy" decoding="async">
+                    <figcaption>The engine calls Evaluate() on BlendMotion, which hands back transformed bones.</figcaption>
+                </figure>
+                <p>This separation paid immediate dividends:</p>
+                <ul>
+                    <li><strong>Debugging was surgical.</strong> Animation bugs stayed in BlendMotion, rendering issues stayed in the engine - clean separation, clear boundaries.</li>
+                    <li><strong>Optimization was targeted.</strong> When profiling revealed animation evaluation as a bottleneck, I could focus entirely on BlendMotion's math without touching engine code.</li>
+                    <li><strong>Design decisions were clearer.</strong> Should root motion extraction live in BlendMotion or in the engine? The boundary forced me to think: "Is this animation math or engine integration?"</li>
+                </ul>
+                <p>
+                    The cost? An interface boundary - BlendMotion returns <code>std::vector&lt;glm::mat4&gt;</code>, the engine consumes it. But that boundary is where clarity lives: it forces explicit contracts instead of tangled dependencies.
+                </p>
+                <p class="post-takeaway">
+                    <strong>The takeaway:</strong> Framework-agnostic design isn't about theoretical portability. It's about forcing yourself to separate "what" (animation mathematics) from "how" (engine integration). Separation of concerns isn't optional - it's the foundation that makes everything else possible.
+                </p>
+
+                <h2>Lesson 3 &mdash; Layering enabled complexity</h2>
+                <p>
+                    Early on, I had a character running around with smooth locomotion blending. Great. Then I needed the character to aim a weapon while running. My first instinct? "I'll just add another blend on top!" That's when I learned the hard way: additive blending and layered blending are fundamentally different problems.
+                </p>
+                <p>
+                    Additive systems work when you want to add motion on top of a base - a breathing idle, a head turn. But when the upper body needs to do something completely different from the lower body, additive falls apart. You don't want to "add aiming" to "walking" - you want to replace the upper body animation entirely while keeping the lower body intact.
+                </p>
+                <p>
+                    Enter bone masking. Each animation layer gets a mask: "these bones only." The locomotion layer owns the legs and hips, the upper body layer owns the spine, arms and head. They evaluate independently and compose together based on execution order and blend modes.
+                </p>
+                <div class="code-card">
+                    <div class="code-block">
+                        <button class="copy-code-button">Copy</button>
+                        <pre><code class="language-cpp">// Layer 0: Full-body locomotion (all bones enabled)
+locomotionLayer.Evaluate(); // full body walk cycle
+
+// Layer 1: Upper body actions (masked to spine + arms + head)
+upperBodyLayer.Evaluate(); // aiming animation, masked to upper body
+
+// Compose: lower body from layer 0, upper body from layer 1
+FinalPose = Blend(locomotionLayer, upperBodyLayer, masks);</code></pre>
+                    </div>
+                </div>
+                <p class="post-takeaway">
+                    <strong>The takeaway:</strong> Simple blending gets you far, but complex character animation needs layering with bone masks. Don't try to solve "walk while aiming" with clever blend weights - solve it with proper architectural separation.
+                </p>
+                <figure>
+                    <video loop muted playsinline poster="../assets/videos/projects/blendmotion/layeredmasks-poster.webp" preload="none" data-lazy-autoplay>
+                        <source src="../assets/videos/projects/blendmotion/layeredmasks-web.mp4" type="video/mp4">
+                    </video>
+                    <figcaption>A weapon attaching to one of two sockets and triggering an attack, driven by the same layered state machine system.</figcaption>
+                </figure>
+
+                <h2>Bone masking in action</h2>
+                <figure>
+                    <video loop muted playsinline poster="../assets/videos/projects/blendmotion/bonemasking-poster.webp" preload="none" data-lazy-autoplay>
+                        <source src="../assets/videos/projects/blendmotion/bonemasking-web.mp4" type="video/mp4">
+                    </video>
+                    <figcaption>Locomotion and upper-body layers composed together, masked per bone.</figcaption>
+                </figure>
+                <p>
+                    Here the locomotion layer drives the legs and hips while a masked upper-body layer handles the weapon hold, evaluated independently and composed every frame. The mask simply ignores the bones the other layer owns, so the walk cycle still reads correctly underneath.
+                </p>
+                <p>
+                    This architecture scaled beautifully. Need a character to run, aim, and react to damage? Three layers, three masks. Need weapon swapping mid-animation? Add a fourth layer that only affects the weapon hand. Each layer is independent - they don't know about each other, they just evaluate their state machines and output transforms.
+                </p>
+
+                <h2>Technical deep-dive: the evaluation pipeline</h2>
+                <p>
+                    Understanding layering conceptually is one thing - implementing it is another. Here's the evaluation flow that runs every frame. Every frame, the animation system updates all state machines (handling transitions, checking conditions), then evaluates them to produce the final bone matrices that drive character rendering.
+                </p>
+                <p>
+                    The entry point is deliberately small - everything below hangs off these two calls:
+                </p>
+
+                <h3>Step 1: Layer composition</h3>
+                <p>
+                    The <code>Evaluate()</code> function orchestrates the entire process. The key insight: composition happens in local transform space, and hierarchy traversal happens once at the end. This separation is critical for performance - <code>O(layers &times; bones + bones)</code> instead of <code>O(layers &times; bones&sup2;)</code>.
+                </p>
+                <div class="code-card">
+                    <div class="code-block">
+                        <button class="copy-code-button">Copy</button>
+                        <pre><code class="language-cpp">controller.layerController.Update(deltaTime);
+controller.layerController.Evaluate(finalPose, rootMotionDelta, wasExtracted);
+
+bool AnimationLayerController::Evaluate(...) {
+    // Compose all layers into final transforms
+    std::vector<Transform> finalTransforms;
+    ComposeLayers(finalTransforms, _outRootMotionDelta, _outRootMotionWasExtracted);
+
+    // Convert final transforms to bone matrices via hierarchy traversal
+    for (size_t i = 0; i < boneCount; ++i) {
+        if (skeleton->GetBone(i).parentIndex == -1) {  // Root bones only
+            AnimationEvaluator::ComputeBoneTransform(*skeleton, finalTransforms, i,
+                                                    glm::mat4(1.0f), _outBoneMatrices);
+        }
+    }
+    return true;
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>Step 2: Composing layers</h3>
+                <p>
+                    <code>ComposeLayers()</code> is where the magic happens - each layer contributes its animation to the final result, starting from the bind pose and accumulating one layer at a time. State machines output skinning matrices for efficiency, but layer blending requires local transforms for proper composition, so each layer's result gets converted before it's applied.
+                </p>
+                <div class="code-card">
+                    <div class="code-block">
+                        <button class="copy-code-button">Copy</button>
+                        <pre><code class="language-cpp">bool AnimationLayerController::ComposeLayers(...) {
+    // Start with bind pose
+    _outTransforms.resize(boneCount);
+    skeleton->GetBindPoseTransforms(_outTransforms);
+
+    // Apply each layer in execution order
+    for (const auto& layer : layers) {
+        if (layer.currentWeight < 0.001f) continue;  // Skip inactive layers
+
+        // Evaluate this layer's state machine
+        layer.stateMachine.Evaluate(*skeleton, animationClips, cachedLayerResult);
+
+        // Convert skinning matrices to local transforms for composition
+        for (size_t i = 0; i < boneCount; ++i) {
+            if (layer.useMask && !layer.boneMask.IsBoneEnabled(i)) continue;
+
+            // Extract world transform from skinning matrix
+            glm::mat4 worldMatrix = cachedLayerResult.boneMatrices[i] *
+                                   glm::inverse(bone.offsetMatrix);
+
+            // Convert to local space (relative to parent)
+            glm::mat4 localMatrix = glm::inverse(parentWorldMatrix) * worldMatrix;
+            AnimationEvaluator::DecomposeMatrix(localMatrix,
+                                               cachedLayerTransforms[i]...);
+        }
+
+        // Apply this layer to accumulator with bone masking
+        ApplyLayer(layer, cachedLayerTransforms, _outTransforms);
+    }
+    return true;
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>Step 3: State machine evaluation</h3>
+                <p>
+                    Each layer's state machine handles arbitrary complexity - single animations, blend spaces, or smooth transitions. The state machine abstraction means layers don't care about internal complexity: simple or complex, the interface is identical.
+                </p>
+                <div class="code-card">
+                    <div class="code-block">
+                        <button class="copy-code-button">Copy</button>
+                        <pre><code class="language-cpp">bool StateMachine::Evaluate(...) {
+    const AnimationStateData* currentState = FindState(currentStateId);
+    if (!isTransitioning) {
+        // Evaluate current state based on type
+        switch (currentState->type) {
+        case SingleAnimation: return EvaluateSingleAnimation(...);
+        case BlendSpace1D: return EvaluateBlendSpace1D(...);
+        case BlendSpace2D: return EvaluateBlendSpace2D(...);
+        }
+    }
+
+    // Transitioning between states - blend them
+    EvaluateStateToResult(currentState, currentResult);
+    EvaluateStateToResult(targetState, targetResult);
+
+    // Blend based on transition progress
+    float blendWeight = CalculateBlendWeight();
+    AnimationEvaluator::BlendTransforms(currentResult, targetResult,
+                                       blendWeight, blendedResult);
+    return true;
+}</code></pre>
+                    </div>
+                </div>
+
+                <h3>Step 4: Final hierarchy traversal</h3>
+                <p>
+                    Once all layers are composed, the skeleton hierarchy is traversed to compute final skinning matrices. This recursive traversal accumulates parent transforms down the hierarchy, and the offset matrix (inverse bind pose) converts world space to skinning space for GPU rendering. Note that <code>ComputeBoneTransform</code> never changed while every layer above it was being built - the foundation stayed bulletproof.
+                </p>
+                <div class="code-card">
+                    <div class="code-block">
+                        <button class="copy-code-button">Copy</button>
+                        <pre><code class="language-cpp">void AnimationEvaluator::ComputeBoneTransform(const Skeleton& _skeleton,
+                                              const std::vector<Transform>& _localTransforms,
+                                              int _boneIndex,
+                                              const glm::mat4& _parentTransform,
+                                              std::vector<glm::mat4>& _outBoneMatrices) {
+    // Compute world transform: parent * local
+    glm::mat4 localMatrix = _localTransforms[_boneIndex].ToMatrix();
+    glm::mat4 worldTransform = _parentTransform * localMatrix;
+
+    // Final skinning matrix: world * offsetMatrix
+    _outBoneMatrices[_boneIndex] = worldTransform * bone.offsetMatrix;
+
+    // Recurse to children
+    for (int childIndex : children) {
+        ComputeBoneTransform(_skeleton, _localTransforms, childIndex,
+                             worldTransform, _outBoneMatrices);
+    }
+}</code></pre>
+                    </div>
+                </div>
+
+                <h2>Results &amp; what's next</h2>
+                <p>
+                    The end result is a system running 4 concurrent state machines with per-bone masking, handling smooth locomotion blending, independent upper/lower body animations, and root motion extraction - all while maintaining 60fps, with average evaluation time never going over 2.1ms per frame. Profiling showed that proper architecture matters more than micro-optimizations: clean separation and efficient evaluation paths gave far better gains than chasing cache-friendly data layouts.
+                </p>
+                <p>
+                    The technical foundation supports multiple blend space evaluation methods, including triangulation, RBF networks, and various 2D interpolation approaches. Upcoming deep-dive posts will cover blend space mathematics, root motion extraction and state machine architecture in more detail.
+                </p>
+
+                <h2>Conclusion</h2>
+                <p>
+                    Building BlendMotion taught me that architecture decisions compound. Starting simple gave me a solid foundation. Separating concerns made that foundation testable and maintainable. Layering enabled complexity without chaos. Each lesson enabled the next - rush any step and the whole structure weakens.
+                </p>
+                <p>
+                    For fellow students tackling complex systems: these principles apply whether you're building animation systems, physics engines, or rendering pipelines. The temptation to architect for the final system upfront is strong, but resist it. Build the simplest thing that works, prove it's solid, then add one layer of complexity at a time.
+                </p>
+                <a href="../projects/blendmotion.html" class="select-project-button">
+                    See the BlendMotion project page
+                </a>
+
+                <h2>References</h2>
+                <p><strong>Tools &amp; platforms:</strong> Mixamo - Character Animation Platform</p>
+                <p><strong>Technical articles:</strong> Platis, D. (2020). "Break the Coupling in C++" &middot; AnimCoding, "Animation Tech Intro Part 1: Skinning" &middot; PlayCanvas, "Animation Layer Masks and Blending"</p>
+                <p><strong>Game engine documentation:</strong> Epic Games, "Blend Spaces in Unreal Engine"</p>
+                <p><strong>Conference talks:</strong> Buttner, M. (2016). "Motion Matching and The Road to Next-Gen Animation" (GDC)</p>
+                <p><strong>Libraries used:</strong> GLM - OpenGL Mathematics &middot; EnTT - Entity Component System &middot; Dear ImGui - Immediate Mode GUI</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact noise-light" id="contact">
+        <div class="container">
+            <div class="contact-left col-6">
+                <h2 class="contact-heading">Feel free to reach out!</h2>
+            </div>
+            <div class="contact-right col-6">
+                <div class="contact-card">
+                    <h3 class="contact-name">Jesse Mampaey</h3>
+                    <div class="contact-divider"></div>
+                    <p class="contact-email">jesse.mampaey@gmail.com</p>
+                    <p class="contact-location">Based in The Netherlands & available worldwide</p>
+                    <div class="contact-links">
+                        <a href="https://github.com/jMampaey" class="contact-link">
+                            <img src="../assets/images/icons/x-button.svg" alt="" class="contact-icon">
+                            Github
+                        </a>
+                        <a href="https://www.linkedin.com/in/jessemampaey/" class="contact-link">
+                            <img src="../assets/images/icons/square-button.svg" alt="" class="contact-icon">
+                            LinkedIn
+                        </a>
+                        <a href="mailto:jesse.mampaey@gmail.com" class="contact-link">
+                            <img src="../assets/images/icons/triangle-button.svg" alt="" class="contact-icon">
+                            Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <span class="footer-copyright">© 2026 Jesse Mampaey</span>
+            <span class="footer-credit">Web design by <a href="https://design-on.online" class="footer-link">design-on.online</a></span>
+            <a href="../privacy.html" class="footer-link">Privacy statement</a>
+        </div>
+    </footer>
+
+    <script src="../assets/vendor/prism/prism-core.min.js"></script>
+    <script src="../assets/vendor/prism/prism-clike.min.js"></script>
+    <script src="../assets/vendor/prism/prism-c.min.js"></script>
+    <script src="../assets/vendor/prism/prism-cpp.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

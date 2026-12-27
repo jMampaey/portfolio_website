@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{SUMMARY}}">
+    <title>{{TITLE}} | Jesse Mampaey</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/icons/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+    <!-- Only needed if this post has code blocks. Remove if it doesn't. -->
+    <link rel="stylesheet" href="../assets/vendor/prism/prism-tomorrow.min.css">
+</head>
+
+<body>
+    <!--
+        HERO. Drop a representative image at:
+          source-assets/images/blog/{{SLUG}}/hero.png
+        then run `python tools/optimize_images.py` and change the src below
+        from .png to .webp (the script does this for you automatically, so
+        you usually don't need to touch it by hand - just re-run the script).
+
+        If the post is about a project that already has a hero/demo video
+        (assets/videos/projects/<project>/), prefer reusing that clip instead
+        of a static image - replace the <img> below with:
+          <video class="project-hero-video" autoplay loop muted playsinline poster="../assets/videos/projects/<project>/<clip>-poster.webp">
+              <source src="../assets/videos/projects/<project>/<clip>-web.mp4" type="video/mp4">
+          </video>
+    -->
+    <section class="project-hero debug-grid">
+        <img class="project-hero-video" src="../assets/images/blog/{{SLUG}}/hero.png" alt="{{TITLE}}" loading="eager" fetchpriority="high">
+        <nav class="main-nav main-nav--transparent">
+            <div class="container">
+                <a href="../index.html" class="nav-logo col-6">Jesse Mampaey</a>
+                <button class="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                    <span class="nav-hamburger-label">
+                        <span class="nav-hamburger-label-text nav-hamburger-label-text--menu">Menu</span>
+                        <span class="nav-hamburger-label-text nav-hamburger-label-text--close">Close</span>
+                    </span>
+                </button>
+                <ul class="nav-links col-6">
+                    <li>
+                        <a href="../projects.html">
+                            <img src="../assets/images/icons/x-button.svg" alt="" class="nav-icon">
+                            Projects
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../index.html#about">
+                            <img src="../assets/images/icons/square-button.svg" alt="" class="nav-icon">
+                            About
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../blog.html">
+                            <img src="../assets/images/icons/triangle-button.svg" alt="" class="nav-icon">
+                            Blog
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#contact">
+                            <img src="../assets/images/icons/circle-button.svg" alt="" class="nav-icon">
+                            Contact
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="project-hero-content">
+            <div class="project-hero-card">
+                <h2>{{TITLE}}</h2>
+                <!-- 1-3 short tags. Copy/paste a div to add or remove one. -->
+                <div class="project-tags">
+                    <div class="project-tag">{{TAG_1}}</div>
+                    <div class="project-tag">{{TAG_2}}</div>
+                    <div class="project-tag">{{TAG_3}}</div>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Published</span>
+                    <span class="info-separator"></span>
+                    <span class="info-value">{{DATE}}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Read time</span>
+                    <span class="info-separator"></span>
+                    <span class="info-value">~{{READ_TIME}} min</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--
+        ARTICLE BODY. A single reading column (like the pages on this post's
+        GitHub Pages mirror or a PDF writeup), not the paired text+image/
+        text+code layout used on the project pages. Everything below lives
+        inside one .post-content card - write it like a normal article:
+        headings, paragraphs, images and code blocks stacked in order.
+        Mix and match the blocks below as needed, delete whichever you don't
+        need, and duplicate any you need more than once.
+    -->
+    <section class="recent-work-wrapper noise recent-work-wrapper--flush">
+        <div class="container">
+            <div class="post-content">
+
+                <!-- Opening hook - one short, slightly larger paragraph. -->
+                <p class="post-lede">
+                    {{SUMMARY}}
+                </p>
+
+                <h2>Why this matters</h2>
+                <p>
+                    Write a couple of paragraphs of context here: what problem you were solving, and why it
+                    wasn't trivial.
+                </p>
+
+                <!-- Block: a section with a code snippet. -->
+                <h2>A section heading</h2>
+                <p>
+                    Explain the idea here.
+                </p>
+                <div class="code-card">
+                    <div class="code-block">
+                        <button class="copy-code-button">Copy</button>
+                        <pre><code class="language-cpp">// Your code snippet here.
+// The "language-cpp" class picks the syntax highlighting - swap it
+// for language-js, language-c, etc. if needed (see assets/vendor/prism).
+int Example() {
+    return 0;
+}</code></pre>
+                    </div>
+                </div>
+                <p class="post-takeaway">
+                    <strong>The takeaway:</strong> end sections with a one-line summary - it reads well and
+                    keeps a long post skimmable.
+                </p>
+
+                <!--
+                    Block: a full-width image with a short caption, then a
+                    normal paragraph continuing the analysis below it.
+                    Drop the image at source-assets/images/blog/{{SLUG}}/your-image-name.png,
+                    run the optimizer, then point src at the resulting .webp file.
+                -->
+                <h2>A feature heading</h2>
+                <figure>
+                    <img src="../assets/images/blog/{{SLUG}}/your-image-name.png" alt="Describe what the image shows" loading="lazy">
+                    <figcaption>A short one-line caption for the image.</figcaption>
+                </figure>
+                <p>
+                    Explain the feature shown in the image.
+                </p>
+
+                <!--
+                    Block: same as above, but for an actual demo clip instead
+                    of a screenshot - prefer this whenever you have a recording
+                    of the feature in motion (most "feature in action" posts
+                    should use a video here, not a static image). Reuse an
+                    existing project page's video if it already shows the same
+                    thing (see assets/videos/projects/<project>/), otherwise
+                    run new footage through tools/optimize_videos.py first.
+                -->
+                <h2>A video feature heading</h2>
+                <figure>
+                    <video loop muted playsinline poster="../assets/videos/projects/{{SLUG}}/your-clip-poster.webp" preload="none" data-lazy-autoplay>
+                        <source src="../assets/videos/projects/{{SLUG}}/your-clip-web.mp4" type="video/mp4">
+                    </video>
+                    <figcaption>A short one-line caption for the clip.</figcaption>
+                </figure>
+                <p>
+                    Explain what the clip shows.
+                </p>
+
+                <!--
+                    Block: a diagram or screenshot that needs to stay sharp and
+                    uncropped, at less than full width (e.g. a small flowchart).
+                    post-inline-diagram centers it on a light card.
+                -->
+                <h3>A diagram heading</h3>
+                <p>
+                    A sentence or two introducing the diagram.
+                </p>
+                <figure>
+                    <img class="post-inline-diagram" src="../assets/images/blog/{{SLUG}}/your-diagram-name.png" alt="Describe what the diagram shows" loading="lazy">
+                    <figcaption>A short one-line caption for the diagram.</figcaption>
+                </figure>
+                <p>
+                    A sentence or two following up on it.
+                </p>
+
+                <!-- Block: closing summary + a link back to a related project page. -->
+                <h2>Conclusion</h2>
+                <p>
+                    Wrap up what the reader should take away.
+                </p>
+                <!-- Point this at a related project page, or remove the link entirely. -->
+                <a href="../projects/REPLACE_ME.html" class="select-project-button">
+                    See the related project page
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="contact noise-light" id="contact">
+        <div class="container">
+            <div class="contact-left col-6">
+                <h2 class="contact-heading">Feel free to reach out!</h2>
+            </div>
+            <div class="contact-right col-6">
+                <div class="contact-card">
+                    <h3 class="contact-name">Jesse Mampaey</h3>
+                    <div class="contact-divider"></div>
+                    <p class="contact-email">jesse.mampaey@gmail.com</p>
+                    <p class="contact-location">Based in The Netherlands & available worldwide</p>
+                    <div class="contact-links">
+                        <a href="https://github.com/jMampaey" class="contact-link">
+                            <img src="../assets/images/icons/x-button.svg" alt="" class="contact-icon">
+                            Github
+                        </a>
+                        <a href="https://www.linkedin.com/in/jessemampaey/" class="contact-link">
+                            <img src="../assets/images/icons/square-button.svg" alt="" class="contact-icon">
+                            LinkedIn
+                        </a>
+                        <a href="mailto:jesse.mampaey@gmail.com" class="contact-link">
+                            <img src="../assets/images/icons/triangle-button.svg" alt="" class="contact-icon">
+                            Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <span class="footer-copyright">© 2026 Jesse Mampaey</span>
+            <span class="footer-credit">Web design by <a href="https://design-on.online" class="footer-link">design-on.online</a></span>
+            <a href="../privacy.html" class="footer-link">Privacy statement</a>
+        </div>
+    </footer>
+
+    <!-- Remove the 4 Prism script tags below if this post has no code blocks. -->
+    <script src="../assets/vendor/prism/prism-core.min.js"></script>
+    <script src="../assets/vendor/prism/prism-clike.min.js"></script>
+    <script src="../assets/vendor/prism/prism-c.min.js"></script>
+    <script src="../assets/vendor/prism/prism-cpp.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

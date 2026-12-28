@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nox is a C++20 and Direct3D 12 game engine with its own editor, built by Jesse Mampaey.">
+    <title>Nox Game Engine | Jesse Mampaey</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/icons/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../assets/vendor/prism/prism-tomorrow.min.css">
+</head>
+
+<body>
+    <section class="project-hero project-hero--bright debug-grid">
+        <video class="project-hero-video" autoplay loop muted playsinline poster="../assets/videos/projects/nox/hero-poster.webp">
+            <source src="../assets/videos/projects/nox/hero-web.mp4" type="video/mp4">
+        </video>
+        <nav class="main-nav main-nav--transparent">
+            <div class="container">
+                <a href="../index.html" class="nav-logo col-6">Jesse Mampaey</a>
+                <button class="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                    <span class="nav-hamburger-label">
+                        <span class="nav-hamburger-label-text nav-hamburger-label-text--menu">Menu</span>
+                        <span class="nav-hamburger-label-text nav-hamburger-label-text--close">Close</span>
+                    </span>
+                </button>
+                <ul class="nav-links col-6">
+                    <li>
+                        <a href="../projects.html">
+                            <img src="../assets/images/icons/x-button.svg" alt="" class="nav-icon">
+                            Projects
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../index.html#about">
+                            <img src="../assets/images/icons/square-button.svg" alt="" class="nav-icon">
+                            About
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../blog.html">
+                            <img src="../assets/images/icons/triangle-button.svg" alt="" class="nav-icon">
+                            Blogs
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#contact">
+                            <img src="../assets/images/icons/circle-button.svg" alt="" class="nav-icon">
+                            Contact
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="project-hero-content">
+            <div class="project-hero-card">
+                <h2>Nox Game Engine</h2>
+                <div class="project-tags">
+                    <div class="project-tag">Solo</div>
+                    <div class="project-tag">C++</div>
+                    <div class="project-tag">DX12</div>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Team size</span>
+                    <span class="info-separator"></span>
+                    <span class="info-value">Solo</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Role</span>
+                    <span class="info-separator"></span>
+                    <span class="info-value">Engine Programmer</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Duration</span>
+                    <span class="info-separator"></span>
+                    <span class="info-value">July 2026 - now</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="project-info-section debug-grid">
+        <div class="project-summary-card">
+            <p>
+                Nox is a game engine I'm building in C++20 and Direct3D 12, with its own editor, for third-person hack &amp; slash games. Version 0.1.0 is the first public release.
+            </p>
+        </div>
+
+        <div class="project-detail-card">
+            <h3>Background</h3>
+            <p>
+                Nox is a learning project: I build every system to understand it, not just to make it work. Each part of the engine, such as the renderer, the physics and the input, is its own DLL behind an interface. The editor and the standalone game are separate programs that load the same DLLs, so a finished game contains no editor code.
+            </p>
+        </div>
+    </section>
+
+    <section class="project-features-section debug-grid">
+
+        <div class="project project--darkest">
+            <div class="project-content">
+                <h2>The editor</h2>
+                <p>
+                    Levels are made in the editor, not in code. It has a Scene view with gizmos to move, rotate and scale, a Scene Tree, an Inspector, a Content Browser and a material editor. Models and textures are imported by dropping them onto the Content Browser.
+                </p>
+                <p>
+                    Every edit to the scene or a material can be undone. Play starts the game inside the editor, Step runs it one physics step at a time, and Stop puts the scene back exactly as it was.
+                </p>
+            </div>
+            <div class="project-image-right">
+                <img src="../assets/images/projects/nox/editor.webp" alt="The Nox editor with the player selected, next to the Performance and Inspector panels" width="1600" height="1344" loading="lazy" decoding="async">
+            </div>
+        </div>
+
+
+        <div class="project">
+            <div class="project-image-left">
+                <video loop muted playsinline poster="../assets/videos/projects/nox/melee-poster.webp" preload="none" data-lazy-autoplay>
+                    <source src="../assets/videos/projects/nox/melee-web.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="project-content">
+                <h2>Built for hack &amp; slash</h2>
+                <p>
+                    The sample project is a small arena with a playable character, a third-person camera and a melee attack. The character climbs steps, slides along walls and pushes crates around, and the camera moves in when a wall gets in its way.
+                </p>
+                <p>
+                    A fast swing can jump past a target between two frames. To prevent that, the attack sweeps its hitbox from where the weapon was last frame to where it is now. Markers in the animation decide when the weapon can hit, and every target is hit at most once per swing.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="code-section debug-grid">
+        <div class="project-detail-card">
+            <h3>Hot reload</h3>
+            <p>
+                Gameplay code lives in its own DLL, which I can rebuild while the editor is running. Nox saves the values of every game component, swaps the DLL and puts the values back, so I can keep working in the same scene.
+            </p>
+            <p>
+                This works because every component is described once. From this one header, the Inspector can show the component, the scene file can store it, and undo and hot reload can handle it. Adding a new component doesn't need any change to the engine or the editor.
+            </p>
+        </div>
+        <div class="code-card">
+            <div class="code-block">
+                <button class="copy-code-button">Copy</button>
+                <pre><code class="language-cpp">struct Health {
+    float current      = 100.f;
+    float max          = 100.f;
+    bool  invulnerable = false;
+};
+NOX_COMPONENT(Health, "game.Health", current, max, invulnerable)
+
+NOX_META(Health) {
+    r.Icon("heart");
+    r.Meta(&amp;Health::current).Range(0.f, 100000.f);
+    r.Meta(&amp;Health::max).Range(1.f, 100000.f).Tooltip("Maximum hit points");
+    r.Validate([](const Health&amp; h, ValidationError&amp; e) {
+        if (h.current &gt; h.max) {
+            e.Set("current must not exceed max");
+            return false;
+        }
+        return true;
+    });
+}</code></pre>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="feature-showcase debug-grid">
+        <div class="nox-media">
+            <video class="feature-showcase-image" loop muted playsinline poster="../assets/videos/projects/nox/debug_draw-poster.webp" preload="none" data-lazy-autoplay>
+                <source src="../assets/videos/projects/nox/debug_draw-web.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="feature-showcase-card">
+            <h2>Rendering</h2>
+            <div class="feature-showcase-columns">
+                <div class="feature-showcase-column">
+                    <h3>Direct3D 12 renderer</h3>
+                    <p>
+                        The renderer uses physically based materials, the same model glTF files use, so imported models look right straight away. The sky also lights the scene, and the sun casts cascaded shadow maps: sharp shadows close to the camera and coarser ones further away. Animated characters are skinned on the GPU, and objects outside the view are skipped.
+                    </p>
+                </div>
+                <div class="feature-showcase-column">
+                    <h3>Seeing what happens</h3>
+                    <p>
+                        A lot of the work went into tools that show what the engine is doing. The video above has debug drawing turned on, which shows the colliders and the state of the character. The editor also has view modes, for example to see which shadow map each pixel uses, and a Performance panel that shows how long every render pass takes on the GPU.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="project-end-result-section debug-grid">
+        <div class="project-summary-card">
+            <h3>End Result</h3>
+            <p>
+                Version 0.1.0 is out, with the source, the editor and a playable sample project. About 1,800 tests keep it working while I build the next parts!
+            </p>
+            <a href="https://github.com/jMampaey/NOX_GameEngine" class="select-project-button" target="_blank" rel="noopener noreferrer">
+                GitHub project
+            </a>
+            <a href="https://github.com/jMampaey/NOX_GameEngine/releases/latest" class="select-project-button" target="_blank" rel="noopener noreferrer">
+                Download
+            </a>
+            <a href="../blog/nox/three-decisions-that-shaped-my-game-engine.html" class="select-project-button">
+                Read the blog
+            </a>
+        </div>
+    </section>
+
+    <section class="contact noise-light" id="contact">
+        <div class="container">
+            <div class="contact-left col-6">
+                <h2 class="contact-heading">Feel free to reach out!</h2>
+            </div>
+            <div class="contact-right col-6">
+                <div class="contact-card">
+                    <h3 class="contact-name">Jesse Mampaey</h3>
+                    <div class="contact-divider"></div>
+                    <p class="contact-email">jesse.mampaey@gmail.com</p>
+                    <p class="contact-location">Based in The Netherlands & available worldwide</p>
+                    <div class="contact-links">
+                        <a href="https://github.com/jMampaey" class="contact-link">
+                            <img src="../assets/images/icons/x-button.svg" alt="" class="contact-icon">
+                            Github
+                        </a>
+                        <a href="https://www.linkedin.com/in/jessemampaey/" class="contact-link">
+                            <img src="../assets/images/icons/square-button.svg" alt="" class="contact-icon">
+                            LinkedIn
+                        </a>
+                        <a href="mailto:jesse.mampaey@gmail.com" class="contact-link">
+                            <img src="../assets/images/icons/triangle-button.svg" alt="" class="contact-icon">
+                            Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <span class="footer-copyright">© 2026 Jesse Mampaey</span>
+            <span class="footer-credit">Web design by <a href="https://design-on.online" class="footer-link">design-on.online</a></span>
+            <a href="../privacy.html" class="footer-link">Privacy statement</a>
+        </div>
+    </footer>
+
+    <script src="../assets/vendor/prism/prism-core.min.js"></script>
+    <script src="../assets/vendor/prism/prism-clike.min.js"></script>
+    <script src="../assets/vendor/prism/prism-c.min.js"></script>
+    <script src="../assets/vendor/prism/prism-cpp.min.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+
+</html>

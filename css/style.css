@@ -2909,6 +2909,12 @@ body.show-grid .debug-grid::after {
         transform: translate(-33.333%, -15%);
     }
 
+    /* Nox debug drawing video: the middle of the frame, where the character is */
+    .nox-media .feature-showcase-image {
+        height: auto;
+        aspect-ratio: 1;
+    }
+
     /* 2D Triangulation video: temporarily shown uncropped, full width, at
        its natural aspect ratio while we decide how to crop it. */
     /* 2D blendspaces video: crop 30% off the left and 30% off the right,

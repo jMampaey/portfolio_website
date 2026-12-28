@@ -1448,6 +1448,11 @@ body.show-grid .debug-grid::after {
     margin-top: 24px;
 }
 
+/* Space between two links next to each other, also right when the second one wraps */
+.project-end-result-section .select-project-button {
+    margin-right: 40px;
+}
+
 .select-project-button::before {
     content: '';
     width: 24px;
@@ -1838,7 +1843,6 @@ body.show-grid .debug-grid::after {
     font-weight: 600;
     line-height: 1;
     color: var(--white);
-    text-transform: uppercase;
     margin-bottom: 8px;
 }
 
@@ -2976,12 +2980,11 @@ body.show-grid .debug-grid::after {
     }
 }
 
-/* Tablets and small laptops: the menu, hero card and blog cards are laid out for 1440px,
-   so below that their side spacing shrinks instead of running off the page.
+/* Tablets and small laptops: the pages are laid out for 1440px, so below that the side
+   spacing and columns shrink instead of running off the page.
    --header-inset is 112px (the desktop value) at 1440px. */
 @media (min-width: 769px) and (max-width: 1439px) {
-    .main-nav,
-    .project-hero {
+    :root {
         --header-inset: clamp(48px, 7.78vw, 112px);
     }
 
@@ -2997,7 +3000,7 @@ body.show-grid .debug-grid::after {
     }
 
     .main-nav .nav-links {
-        gap: clamp(20px, 2.78vw, 40px);
+        gap: clamp(14px, calc(4vw - 18px), 40px);
     }
 
     .main-nav::before {
@@ -3026,5 +3029,196 @@ body.show-grid .debug-grid::after {
 
     .blog-tag {
         font-size: clamp(1.5rem, 1.39vw, 2rem);
+    }
+
+    /* --- Shared columns --- */
+    .container {
+        padding-inline: var(--header-inset);
+    }
+
+    .container > [class*="col-"] {
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+    /* --- Home hero --- */
+    .hero h3 {
+        font-size: clamp(2.2rem, 2.22vw, 3.2rem);
+    }
+
+    .hero h2 {
+        font-size: clamp(3.2rem, 3.33vw, 4.8rem);
+    }
+
+    /* --- Project cards (home and projects page) --- */
+    .recent-work-wrapper .project {
+        gap: 0;
+    }
+
+    .recent-work-wrapper .project > .col-1 {
+        display: none;
+    }
+
+    .recent-work-wrapper .project-content {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 40px clamp(24px, 5vw, 72px);
+    }
+
+    .recent-work-wrapper .project-image-left,
+    .recent-work-wrapper .project-image-right {
+        flex: 0 0 clamp(40%, calc(25% + 1.7vw + 150px), 51%);
+    }
+
+    .project-tags {
+        flex-wrap: wrap;
+        gap: 0 clamp(10px, 1.11vw, 16px);
+    }
+
+    .project-tag {
+        font-size: clamp(1.5rem, 1.39vw, 2rem);
+    }
+
+    .project-tag:not(:last-child)::after {
+        margin-left: clamp(10px, 1.11vw, 16px);
+    }
+
+    /* --- About --- */
+    .half-container {
+        min-width: 0;
+    }
+
+    /* The columns are vertical here, so the col-* size is a height: let it grow with the text */
+    .half-container > .about-content,
+    .half-container > .education-card {
+        flex: 0 0 auto;
+    }
+
+    .about-content {
+        min-height: 699px;
+        padding: 80px 40px 40px;
+    }
+
+    .education-card {
+        min-height: 286px;
+    }
+
+    .half-container-left,
+    .half-container-right {
+        width: 100%;
+        max-width: 540px;
+    }
+
+    .half-container-left {
+        padding-right: clamp(0px, calc(15vw - 116px), 100px);
+    }
+
+    .half-container-right {
+        padding-left: clamp(0px, calc(15vw - 116px), 100px);
+    }
+
+    /* --- Contact and footer --- */
+    .contact .container,
+    .footer .container {
+        padding-inline: var(--header-inset);
+    }
+
+    .contact-heading {
+        font-size: clamp(4.4rem, 4.44vw, 6.4rem);
+    }
+
+    .contact-name {
+        font-size: clamp(3.4rem, 3.33vw, 4.8rem);
+    }
+
+    /* --- Project pages --- */
+    .project-summary-card {
+        flex: 0 0 58%;
+        padding: 104px clamp(40px, 5.5vw, 80px) 104px var(--header-inset);
+    }
+
+    .project-summary-card p,
+    .project-end-result-section .project-summary-card p {
+        font-size: clamp(2.4rem, 2.22vw, 3.2rem);
+        line-height: 1.44;
+    }
+
+    .project-detail-card {
+        min-width: 0;
+        padding-left: clamp(40px, 6.25vw, 90px);
+        padding-right: var(--header-inset);
+    }
+
+    .project-end-result-section .project-summary-card,
+    .feature-showcase-card {
+        padding-inline: var(--header-inset);
+    }
+
+    .project-features-section .project-content,
+    .code-section--media .project-detail-card {
+        flex: 0 0 54%;
+    }
+
+    .project-features-section .project-content:first-child {
+        padding-left: var(--header-inset);
+        padding-right: clamp(40px, 6.25vw, 90px);
+    }
+
+    .project-features-section .project-content:last-child {
+        padding-left: clamp(40px, 6.25vw, 90px);
+        padding-right: var(--header-inset);
+    }
+
+    .project-features-section .project-image-left,
+    .project-features-section .project-image-right {
+        width: 46%;
+    }
+
+    .feature-showcase-columns {
+        gap: clamp(40px, 8vw, 116px);
+    }
+
+    .feature-showcase-column {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .code-section .project-detail-card,
+    .code-section.code-section--reverse .code-card {
+        padding-left: var(--header-inset);
+        padding-right: clamp(40px, 5.5vw, 80px);
+    }
+
+    .code-section .code-card,
+    .code-section.code-section--reverse .project-detail-card {
+        padding-left: clamp(40px, 5.5vw, 80px);
+        padding-right: var(--header-inset);
+    }
+}
+
+/* Too narrow for the summary next to the background text: put them below each other */
+@media (min-width: 769px) and (max-width: 1023px) {
+    /* Two blog cards only fit next to each other from about 870px */
+    .blog-card {
+        min-width: 320px;
+    }
+
+    .code-section .project-detail-card h3 {
+        font-size: 2.6rem;
+    }
+
+    .project-info-section {
+        flex-direction: column;
+    }
+
+    .project-summary-card {
+        flex: none;
+        padding-block: 72px;
+        padding-right: var(--header-inset);
+    }
+
+    .project-info-section .project-detail-card {
+        flex: none;
+        padding: 72px var(--header-inset);
     }
 }

@@ -2975,3 +2975,56 @@ body.show-grid .debug-grid::after {
         display: none;
     }
 }
+
+/* Tablets and small laptops: the menu, hero card and blog cards are laid out for 1440px,
+   so below that their side spacing shrinks instead of running off the page.
+   --header-inset is 112px (the desktop value) at 1440px. */
+@media (min-width: 769px) and (max-width: 1439px) {
+    .main-nav,
+    .project-hero {
+        --header-inset: clamp(48px, 7.78vw, 112px);
+    }
+
+    .main-nav .container {
+        justify-content: space-between;
+        padding: 0 var(--header-inset);
+    }
+
+    .main-nav .nav-logo,
+    .main-nav .nav-links {
+        flex: 0 1 auto;
+        white-space: nowrap;
+    }
+
+    .main-nav .nav-links {
+        gap: clamp(20px, 2.78vw, 40px);
+    }
+
+    .main-nav::before {
+        left: calc(var(--header-inset) / 2);
+        right: calc(var(--header-inset) / 2);
+    }
+
+    .main-nav.main-nav--on-dark::before {
+        left: calc(var(--header-inset) / 2 - 24px);
+        right: calc(var(--header-inset) / 2 - 24px);
+    }
+
+    .project-hero-content {
+        max-width: none;
+    }
+
+    .project-hero-card {
+        left: auto;
+        right: calc(var(--header-inset) - 32px);
+        width: 493px;
+    }
+
+    .blog-card-body {
+        padding-inline: clamp(24px, calc(18vw - 155px), 104px);
+    }
+
+    .blog-tag {
+        font-size: clamp(1.5rem, 1.39vw, 2rem);
+    }
+}

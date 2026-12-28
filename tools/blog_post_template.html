@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="../assets/vendor/prism/prism-tomorrow.min.css">
 </head>
 
-<body>
+<body class="post-page">
     <!--
         HERO. Drop a representative image at:
           source-assets/images/blog/{{SLUG}}/hero.png
@@ -54,7 +54,7 @@
                     <li>
                         <a href="../blog.html">
                             <img src="../assets/images/icons/triangle-button.svg" alt="" class="nav-icon">
-                            Blog
+                            Blogs
                         </a>
                     </li>
                     <li>
@@ -92,29 +92,35 @@
     </section>
 
     <!--
-        ARTICLE BODY. A single reading column (like the pages on this post's
-        GitHub Pages mirror or a PDF writeup), not the paired text+image/
-        text+code layout used on the project pages. Everything below lives
-        inside one .post-content card - write it like a normal article:
-        headings, paragraphs, images and code blocks stacked in order.
-        Mix and match the blocks below as needed, delete whichever you don't
-        need, and duplicate any you need more than once.
+        ARTICLE BODY. A stack of full-width panels: the green intro panel first,
+        then one .post-panel per section (= one <h2>). Panel colors alternate
+        automatically. Inside a panel, stack paragraphs, images and code in
+        order and optionally end with a takeaway. Mix and match the blocks
+        below, delete whichever you don't need, and duplicate a whole
+        <section class="post-panel"> to add another section.
     -->
-    <section class="recent-work-wrapper noise recent-work-wrapper--flush">
-        <div class="container">
-            <div class="post-content">
-
+    <article class="post">
+        <section class="post-panel post-panel--lede">
+            <div class="post-panel-inner">
                 <!-- Opening hook - one short, slightly larger paragraph. -->
                 <p class="post-lede">
                     {{SUMMARY}}
                 </p>
+            </div>
+        </section>
 
+        <section class="post-panel">
+            <div class="post-panel-inner">
                 <h2>Why this matters</h2>
                 <p>
                     Write a couple of paragraphs of context here: what problem you were solving, and why it
                     wasn't trivial.
                 </p>
+            </div>
+        </section>
 
+        <section class="post-panel">
+            <div class="post-panel-inner">
                 <!-- Block: a section with a code snippet. -->
                 <h2>A section heading</h2>
                 <p>
@@ -131,16 +137,22 @@ int Example() {
 }</code></pre>
                     </div>
                 </div>
-                <p class="post-takeaway">
-                    <strong>The takeaway:</strong> end sections with a one-line summary - it reads well and
-                    keeps a long post skimmable.
-                </p>
+                <aside class="post-takeaway">
+                    <strong class="post-takeaway-label">The takeaway</strong>
+                    <p>End sections with a one-line summary - it reads well and
+                    keeps a long post skimmable.</p>
+                </aside>
+            </div>
+        </section>
 
+        <section class="post-panel">
+            <div class="post-panel-inner">
                 <!--
                     Block: a full-width image with a short caption, then a
                     normal paragraph continuing the analysis below it.
                     Drop the image at source-assets/images/blog/{{SLUG}}/your-image-name.png,
                     run the optimizer, then point src at the resulting .webp file.
+                    Captions get their leading "//" from the CSS, so don't type it.
                 -->
                 <h2>A feature heading</h2>
                 <figure>
@@ -150,7 +162,11 @@ int Example() {
                 <p>
                     Explain the feature shown in the image.
                 </p>
+            </div>
+        </section>
 
+        <section class="post-panel">
+            <div class="post-panel-inner">
                 <!--
                     Block: same as above, but for an actual demo clip instead
                     of a screenshot - prefer this whenever you have a recording
@@ -174,7 +190,7 @@ int Example() {
                 <!--
                     Block: a diagram or screenshot that needs to stay sharp and
                     uncropped, at less than full width (e.g. a small flowchart).
-                    post-inline-diagram centers it on a light card.
+                    post-inline-diagram puts it on a light card.
                 -->
                 <h3>A diagram heading</h3>
                 <p>
@@ -187,7 +203,11 @@ int Example() {
                 <p>
                     A sentence or two following up on it.
                 </p>
+            </div>
+        </section>
 
+        <section class="post-panel">
+            <div class="post-panel-inner">
                 <!-- Block: closing summary + a link back to a related project page. -->
                 <h2>Conclusion</h2>
                 <p>
@@ -197,10 +217,9 @@ int Example() {
                 <a href="../projects/REPLACE_ME.html" class="select-project-button">
                     See the related project page
                 </a>
-
             </div>
-        </div>
-    </section>
+        </section>
+    </article>
 
     <section class="contact noise-light" id="contact">
         <div class="container">

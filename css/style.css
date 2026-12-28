@@ -750,80 +750,72 @@ body.show-grid .debug-grid::after {
     margin: 0;
 }
 
-/* Blog post article: a single reading column, not the paired
-   text+image/text+code layout used on the project pages. */
-.post-content {
-    background-color: var(--green);
-    width: 100%;
-    max-width: 900px;
-    min-width: 0;
-    margin: 0 auto;
-    padding: 64px 80px;
+/* Blog post article: a stack of full-width panels, one per section.
+   The first (green) panel holds the intro, the rest alternate color. */
+.post-page,
+.post-page::before {
+    background-color: var(--lightest-orange);
+}
+
+.post-panel {
+    --code-background: var(--darkest-green);
+    --code-button-background: var(--dark-green);
+    position: relative;
+    margin: 24px 0 0;
+    padding: 88px 88px;
     border-radius: 16px;
+    overflow: hidden;
+    background-color: var(--dark-green);
+}
+
+.post-panel:nth-child(odd) {
+    --code-background: var(--dark-green);
+    --code-button-background: var(--darkest-green);
+    background-color: var(--darkest-green);
+}
+
+.post-panel.post-panel--lede {
+    background-color: var(--green);
+}
+
+.post-panel-inner {
+    max-width: 900px;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 26px;
+    min-width: 0;
 }
 
-.post-content .post-lede {
-    font-size: 2.2rem;
-    font-style: italic;
-    line-height: 3.2rem;
-    color: var(--lightest-orange);
-    padding-bottom: 24px;
-    border-bottom: 1px solid rgba(255, 245, 233, 0.15);
-}
-
-.post-content h2 {
-    font-family: var(--font-secondary);
-    font-size: 2.8rem;
-    font-weight: 600;
+.post-panel h2 {
+    font-size: 3.2rem;
     line-height: 1.2;
-    color: var(--lightest-orange);
-    margin: 32px 0 0;
-}
-
-.post-content h2::before {
-    content: '';
-    display: block;
-    width: 48px;
-    height: 4px;
-    border-radius: 2px;
-    background-color: var(--cta-orange);
-    margin-bottom: 20px;
-}
-
-.post-content h3 {
-    font-family: var(--font-secondary);
-    font-size: 2.2rem;
-    font-weight: 600;
-    line-height: 1.2;
-    color: var(--lightest-orange);
-    margin: 16px 0 0;
-}
-
-.post-content p {
-    font-family: var(--font-primary);
-    font-size: 1.8rem;
-    font-weight: 400;
     color: var(--light-orange);
-    line-height: 2.8rem;
-    margin: 0;
 }
 
-.post-content .post-takeaway {
-    background-color: var(--darkest-green);
-    border-left: 4px solid var(--cta-orange);
-    border-radius: 0 12px 12px 0;
-    padding: 20px 24px;
+/* Same subtitle style as .feature-showcase-column h3 on the project pages.
+   The negative margin turns the 26px panel gap into 8px below the subtitle. */
+.post-panel h3 {
+    font-family: var(--font-secondary);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--light-orange);
+    margin: 24px 0 -18px;
 }
 
-.post-content .post-takeaway strong {
-    color: var(--cta-orange);
+.post-panel p,
+.post-panel li {
+    font-size: 1.8rem;
+    line-height: 2.6rem;
+    color: var(--lightest-orange);
 }
 
-.post-content ul {
-    list-style: disc;
+.post-panel .post-lede {
+    font-size: 3.2rem;
+    line-height: 4.6rem;
+}
+
+.post-panel ul {
     margin: 0;
     padding-left: 24px;
     display: flex;
@@ -831,66 +823,105 @@ body.show-grid .debug-grid::after {
     gap: 8px;
 }
 
-.post-content li {
-    font-family: var(--font-primary);
-    font-size: 1.8rem;
-    color: var(--light-orange);
-    line-height: 2.6rem;
-}
-
-.post-content code {
+.post-panel code {
     font-family: var(--font-primary);
     font-size: 0.95em;
-    color: var(--lightest-orange);
+    overflow-wrap: anywhere;
 }
 
-.post-content img,
-.post-content video {
+.post-panel img,
+.post-panel video {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 12px;
-    border: 2px solid var(--darkest-green);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    border-radius: 16px;
 }
 
-.post-content figure {
+.post-panel figure {
     margin: 0;
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-.post-content figcaption {
-    font-family: var(--font-primary);
+.post-panel figcaption {
+    /* Same font as the code blocks, so captions read as code comments */
+    font-family: var(--font-secondary);
     font-size: 1.4rem;
     font-style: italic;
-    text-align: center;
-    color: var(--light-orange);
-    opacity: 0.8;
+    line-height: 1.5;
+    color: rgba(255, 245, 233, 0.8); /* --lightest-orange at 80% */
 }
 
-.post-content .post-inline-diagram {
+/* Captions read like a C++ comment; the empty alt text keeps screen
+   readers from announcing the slashes. */
+.post-panel figcaption::before {
+    content: '// ';
+    content: '// ' / '';
+}
+
+.post-panel .post-inline-diagram {
     max-width: 480px;
-    margin: 0 auto;
-    background-color: var(--lightest-orange);
+    background-color: var(--white);
     padding: 24px;
-    border-color: var(--lightest-orange);
-    box-shadow: none;
 }
 
-.post-content .code-card {
+.post-panel .code-card {
     flex: none;
     min-width: 0;
-    background-color: var(--darkest-green);
-    border-radius: 12px;
     padding: 0;
+    border-radius: 16px;
+    background-color: var(--code-background);
     overflow: hidden;
 }
 
-.post-content .code-card .code-block {
-    border-radius: 12px;
-    overflow-x: auto;
+.post-panel .code-block {
+    background-color: transparent;
+    border-radius: 0;
+}
+
+.post-panel .code-block code {
+    overflow-wrap: normal;
+}
+
+.post-panel .copy-code-button {
+    background-color: var(--code-button-background);
+}
+
+.post-panel .copy-code-button:hover {
+    background-color: var(--green);
+}
+
+.post-panel .select-project-button {
+    align-self: flex-start;
+}
+
+/* "The takeaway": arrow + label on the left, green box on the right */
+.post-takeaway {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.post-takeaway-label {
+    flex: none;
+    min-height: 62px;
+    padding: 38px 0 0 57px;
+    background: url('../assets/images/icons/takeaway-arrow.svg') 10px 0 no-repeat;
+    font-family: var(--font-secondary);
+    font-size: 1.8rem;
+    font-weight: 600;
+    line-height: 2.6rem;
+    color: var(--light-orange);
+    white-space: nowrap;
+}
+
+.post-takeaway p {
+    flex: 1;
+    min-width: 0;
+    padding: 24px;
+    border-radius: 16px;
+    background-color: var(--green);
 }
 
 .project-features-section {
@@ -1175,12 +1206,61 @@ body.show-grid .debug-grid::after {
     width: 2.4rem;
     margin-right: 1.6rem;
     text-align: right;
-    color: rgba(255, 255, 255, 0.25);
+    color: rgba(255, 255, 255, 0.5);
     user-select: none;
 }
 
-.code-card code {
+/* Code theme, shared by the project pages and the blog posts. The semi-bold
+   font keeps the colors readable on the teal. */
+.code-block,
+.code-block pre {
+    scrollbar-width: thin;
+    scrollbar-color: var(--green) transparent;
+}
+
+.code-block pre code {
+    font-family: var(--font-secondary);
     font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.code-block pre code,
+.code-block .token.punctuation {
+    color: var(--lightest-orange);
+}
+
+.code-block .token.comment {
+    color: #A9CBCF;
+}
+
+.code-block .token.keyword,
+.code-block .token.boolean {
+    color: #FFAD66;
+}
+
+.code-block .token.operator {
+    color: var(--lightest-orange);
+}
+
+.code-block .token.number {
+    color: var(--light-orange);
+}
+
+.code-block .token.string,
+.code-block .token.char {
+    color: var(--light-orange);
+}
+
+.code-block .token.function {
+    color: #73D0FF;
+}
+
+.code-block .token.class-name {
+    color: #DFBFFF;
+}
+
+.code-block .token.macro-name {
+    color: #DFBFFF;
 }
 
 .recent-work-wrapper .container {
@@ -1654,6 +1734,7 @@ body.show-grid .debug-grid::after {
 }
 
 .blog-card {
+    position: relative;
     flex: 1 1 calc(50% - 12px);
     min-width: 280px;
     background-color: var(--dark-green);
@@ -1759,6 +1840,13 @@ body.show-grid .debug-grid::after {
     background-repeat: no-repeat;
     background-position: center;
     transition: transform 0.3s ease;
+}
+
+/* Stretch the link over the whole card so all of it is clickable */
+.blog-select-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
 }
 
 .blog-card:hover .blog-select-btn::before,
@@ -1954,8 +2042,35 @@ body.show-grid .debug-grid::after {
         padding: 24px;
     }
 
-    .post-content {
-        padding: 32px 24px;
+    .post-panel {
+        margin-top: 8px;
+        padding: 40px 24px;
+    }
+
+    .post-panel h2 {
+        font-size: 2.4rem;
+        overflow-wrap: break-word;
+    }
+
+    .post-panel h3 {
+        font-size: 1.6rem;
+    }
+
+    .post-panel p,
+    .post-panel li {
+        font-size: 1.6rem;
+        line-height: 2.4rem;
+    }
+
+    .post-panel .post-lede {
+        font-size: 2rem;
+        line-height: 3rem;
+    }
+
+    .post-takeaway {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
     }
 
 
@@ -2658,7 +2773,7 @@ body.show-grid .debug-grid::after {
         order: 0;
     }
 
-    .code-card code {
+    .code-block pre code {
         font-size: 1.3rem;
     }
 

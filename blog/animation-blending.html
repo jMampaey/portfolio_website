@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="../assets/vendor/prism/prism-tomorrow.min.css">
 </head>
 
-<body>
+<body class="post-page">
     <section class="project-hero debug-grid">
         <video class="project-hero-video project-hero-video--blendmotion" autoplay loop muted playsinline poster="../assets/videos/projects/blendmotion/hero-poster.webp">
             <source src="../assets/videos/projects/blendmotion/hero-web.mp4" type="video/mp4">
@@ -41,7 +41,7 @@
                     <li>
                         <a href="../blog.html">
                             <img src="../assets/images/icons/triangle-button.svg" alt="" class="nav-icon">
-                            Blog
+                            Blogs
                         </a>
                     </li>
                     <li>
@@ -77,13 +77,17 @@
         </div>
     </section>
 
-    <section class="recent-work-wrapper noise recent-work-wrapper--flush">
-        <div class="container">
-            <div class="post-content">
+    <article class="post">
+        <section class="post-panel post-panel--lede">
+            <div class="post-panel-inner">
                 <p class="post-lede">
                     This character is simultaneously running 4 different state machines with bone masking, blending between locomotion while playing distinct upper and lower body animations - all powered by a custom animation system built from scratch. Building this taught me 3 critical lessons: start simple, separate your concerns and layer your complexity.
                 </p>
+            </div>
+        </section>
 
+        <section class="post-panel">
+            <div class="post-panel-inner">
                 <h2>Why this is hard (and worth doing right)</h2>
                 <p>
                     Animation systems are deceptively complex. On the surface, they're just "play animation A, blend to animation B" - but production systems need to handle simultaneous animations across different body parts, smooth transitions between states, dynamic blending based on movement speed, and all of this while maintaining 60fps. Get the math wrong and you see pops and jitters. Get the architecture wrong and adding new features becomes a nightmare of tangled dependencies.
@@ -91,7 +95,11 @@
                 <p>
                     I approached this by splitting the problem in two: BlendMotion handles pure animation mathematics - skeleton hierarchies, pose blending, bone transformations - with zero engine dependencies. The game engine handles integration - loading assets, managing components, rendering debug visualizations. This separation meant I could test BlendMotion independently, swap engines if needed, and reason about each system in isolation.
                 </p>
+            </div>
+        </section>
 
+        <section class="post-panel">
+            <div class="post-panel-inner">
                 <h2>Lesson 1 &mdash; Start simple, build the foundation right</h2>
                 <p>
                     I didn't start with 4 state machines and bone masking. I started with: "Can I load a skeleton and play one animation?" That's it. No blending, no transitions, no layers - just parse the data, evaluate poses at time T, and apply transforms to bones.
@@ -119,10 +127,15 @@ AnimationEvaluator::Evaluate(*skeleton, animator.animationState, result);
 animator.boneMatrices = result.boneMatrices;</code></pre>
                     </div>
                 </div>
-                <p class="post-takeaway">
-                    <strong>The takeaway:</strong> Nail single animation playback before touching blending. Nail two-pose blending before building blend spaces. Nail blend spaces before adding state machines. Rush the foundation and you'll spend more time debugging basics than building features.
-                </p>
+                <aside class="post-takeaway">
+                    <strong class="post-takeaway-label">The takeaway</strong>
+                    <p>Nail single animation playback before touching blending. Nail two-pose blending before building blend spaces. Nail blend spaces before adding state machines. Rush the foundation and you'll spend more time debugging basics than building features.</p>
+                </aside>
+            </div>
+        </section>
 
+        <section class="post-panel">
+            <div class="post-panel-inner">
                 <h2>Lesson 2 &mdash; Separation of concerns isn't optional</h2>
                 <p>
                     The moment I decided to split BlendMotion from the game engine, the project transformed from "my animation system" into "a reusable animation library." This wasn't just good architecture - it was a forcing function that made every design decision better.
@@ -143,10 +156,15 @@ animator.boneMatrices = result.boneMatrices;</code></pre>
                 <p>
                     The cost? An interface boundary - BlendMotion returns <code>std::vector&lt;glm::mat4&gt;</code>, the engine consumes it. But that boundary is where clarity lives: it forces explicit contracts instead of tangled dependencies.
                 </p>
-                <p class="post-takeaway">
-                    <strong>The takeaway:</strong> Framework-agnostic design isn't about theoretical portability. It's about forcing yourself to separate "what" (animation mathematics) from "how" (engine integration). Separation of concerns isn't optional - it's the foundation that makes everything else possible.
-                </p>
+                <aside class="post-takeaway">
+                    <strong class="post-takeaway-label">The takeaway</strong>
+                    <p>Framework-agnostic design isn't about theoretical portability. It's about forcing yourself to separate "what" (animation mathematics) from "how" (engine integration). Separation of concerns isn't optional - it's the foundation that makes everything else possible.</p>
+                </aside>
+            </div>
+        </section>
 
+        <section class="post-panel">
+            <div class="post-panel-inner">
                 <h2>Lesson 3 &mdash; Layering enabled complexity</h2>
                 <p>
                     Early on, I had a character running around with smooth locomotion blending. Great. Then I needed the character to aim a weapon while running. My first instinct? "I'll just add another blend on top!" That's when I learned the hard way: additive blending and layered blending are fundamentally different problems.
@@ -170,16 +188,21 @@ upperBodyLayer.Evaluate(); // aiming animation, masked to upper body
 FinalPose = Blend(locomotionLayer, upperBodyLayer, masks);</code></pre>
                     </div>
                 </div>
-                <p class="post-takeaway">
-                    <strong>The takeaway:</strong> Simple blending gets you far, but complex character animation needs layering with bone masks. Don't try to solve "walk while aiming" with clever blend weights - solve it with proper architectural separation.
-                </p>
                 <figure>
                     <video loop muted playsinline poster="../assets/videos/projects/blendmotion/layeredmasks-poster.webp" preload="none" data-lazy-autoplay>
                         <source src="../assets/videos/projects/blendmotion/layeredmasks-web.mp4" type="video/mp4">
                     </video>
                     <figcaption>A weapon attaching to one of two sockets and triggering an attack, driven by the same layered state machine system.</figcaption>
                 </figure>
+                <aside class="post-takeaway">
+                    <strong class="post-takeaway-label">The takeaway</strong>
+                    <p>Simple blending gets you far, but complex character animation needs layering with bone masks. Don't try to solve "walk while aiming" with clever blend weights - solve it with proper architectural separation.</p>
+                </aside>
+            </div>
+        </section>
 
+        <section class="post-panel">
+            <div class="post-panel-inner">
                 <h2>Bone masking in action</h2>
                 <figure>
                     <video loop muted playsinline poster="../assets/videos/projects/blendmotion/bonemasking-poster.webp" preload="none" data-lazy-autoplay>
@@ -193,7 +216,11 @@ FinalPose = Blend(locomotionLayer, upperBodyLayer, masks);</code></pre>
                 <p>
                     This architecture scaled beautifully. Need a character to run, aim, and react to damage? Three layers, three masks. Need weapon swapping mid-animation? Add a fourth layer that only affects the weapon hand. Each layer is independent - they don't know about each other, they just evaluate their state machines and output transforms.
                 </p>
+            </div>
+        </section>
 
+        <section class="post-panel">
+            <div class="post-panel-inner">
                 <h2>Technical deep-dive: the evaluation pipeline</h2>
                 <p>
                     Understanding layering conceptually is one thing - implementing it is another. Here's the evaluation flow that runs every frame. Every frame, the animation system updates all state machines (handling transitions, checking conditions), then evaluates them to produce the final bone matrices that drive character rendering.
@@ -214,7 +241,7 @@ controller.layerController.Evaluate(finalPose, rootMotionDelta, wasExtracted);
 
 bool AnimationLayerController::Evaluate(...) {
     // Compose all layers into final transforms
-    std::vector<Transform> finalTransforms;
+    std::vector&lt;Transform&gt; finalTransforms;
     ComposeLayers(finalTransforms, _outRootMotionDelta, _outRootMotionWasExtracted);
 
     // Convert final transforms to bone matrices via hierarchy traversal
@@ -309,10 +336,10 @@ bool AnimationLayerController::Evaluate(...) {
                     <div class="code-block">
                         <button class="copy-code-button">Copy</button>
                         <pre><code class="language-cpp">void AnimationEvaluator::ComputeBoneTransform(const Skeleton& _skeleton,
-                                              const std::vector<Transform>& _localTransforms,
+                                              const std::vector&lt;Transform&gt;& _localTransforms,
                                               int _boneIndex,
                                               const glm::mat4& _parentTransform,
-                                              std::vector<glm::mat4>& _outBoneMatrices) {
+                                              std::vector&lt;glm::mat4&gt;& _outBoneMatrices) {
     // Compute world transform: parent * local
     glm::mat4 localMatrix = _localTransforms[_boneIndex].ToMatrix();
     glm::mat4 worldTransform = _parentTransform * localMatrix;
@@ -328,7 +355,11 @@ bool AnimationLayerController::Evaluate(...) {
 }</code></pre>
                     </div>
                 </div>
+            </div>
+        </section>
 
+        <section class="post-panel">
+            <div class="post-panel-inner">
                 <h2>Results &amp; what's next</h2>
                 <p>
                     The end result is a system running 4 concurrent state machines with per-bone masking, handling smooth locomotion blending, independent upper/lower body animations, and root motion extraction - all while maintaining 60fps, with average evaluation time never going over 2.1ms per frame. Profiling showed that proper architecture matters more than micro-optimizations: clean separation and efficient evaluation paths gave far better gains than chasing cache-friendly data layouts.
@@ -336,7 +367,11 @@ bool AnimationLayerController::Evaluate(...) {
                 <p>
                     The technical foundation supports multiple blend space evaluation methods, including triangulation, RBF networks, and various 2D interpolation approaches. Upcoming deep-dive posts will cover blend space mathematics, root motion extraction and state machine architecture in more detail.
                 </p>
+            </div>
+        </section>
 
+        <section class="post-panel">
+            <div class="post-panel-inner">
                 <h2>Conclusion</h2>
                 <p>
                     Building BlendMotion taught me that architecture decisions compound. Starting simple gave me a solid foundation. Separating concerns made that foundation testable and maintainable. Layering enabled complexity without chaos. Each lesson enabled the next - rush any step and the whole structure weakens.
@@ -347,7 +382,11 @@ bool AnimationLayerController::Evaluate(...) {
                 <a href="../projects/blendmotion.html" class="select-project-button">
                     See the BlendMotion project page
                 </a>
+            </div>
+        </section>
 
+        <section class="post-panel">
+            <div class="post-panel-inner">
                 <h2>References</h2>
                 <p><strong>Tools &amp; platforms:</strong> Mixamo - Character Animation Platform</p>
                 <p><strong>Technical articles:</strong> Platis, D. (2020). "Break the Coupling in C++" &middot; AnimCoding, "Animation Tech Intro Part 1: Skinning" &middot; PlayCanvas, "Animation Layer Masks and Blending"</p>
@@ -355,8 +394,8 @@ bool AnimationLayerController::Evaluate(...) {
                 <p><strong>Conference talks:</strong> Buttner, M. (2016). "Motion Matching and The Road to Next-Gen Animation" (GDC)</p>
                 <p><strong>Libraries used:</strong> GLM - OpenGL Mathematics &middot; EnTT - Entity Component System &middot; Dear ImGui - Immediate Mode GUI</p>
             </div>
-        </div>
-    </section>
+        </section>
+    </article>
 
     <section class="contact noise-light" id="contact">
         <div class="container">

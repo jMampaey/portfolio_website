@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Three decisions that shaped Nox, my C++20 and Direct3D 12 game engine, and the bug that taught me the third one.">
+    <title>Three decisions that shaped my game engine | Jesse Mampaey</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/images/icons/favicon.svg">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../assets/vendor/prism/prism-tomorrow.min.css">
+</head>
+
+<body class="post-page">
+    <section class="project-hero project-hero--bright debug-grid">
+        <img class="project-hero-video" src="../../assets/images/blog/nox/three-decisions-that-shaped-my-game-engine/hero.webp" alt="The Nox editor with the demo arena open" loading="eager" fetchpriority="high" width="2560" height="1392" decoding="async">
+        <nav class="main-nav main-nav--transparent">
+            <div class="container">
+                <a href="../../index.html" class="nav-logo col-6">Jesse Mampaey</a>
+                <button class="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                    <span class="nav-hamburger-label">
+                        <span class="nav-hamburger-label-text nav-hamburger-label-text--menu">Menu</span>
+                        <span class="nav-hamburger-label-text nav-hamburger-label-text--close">Close</span>
+                    </span>
+                </button>
+                <ul class="nav-links col-6">
+                    <li>
+                        <a href="../../projects.html">
+                            <img src="../../assets/images/icons/x-button.svg" alt="" class="nav-icon">
+                            Projects
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../../index.html#about">
+                            <img src="../../assets/images/icons/square-button.svg" alt="" class="nav-icon">
+                            About
+                        </a>
+                    </li>
+                    <li>
+                        <a href="../../blog.html">
+                            <img src="../../assets/images/icons/triangle-button.svg" alt="" class="nav-icon">
+                            Blogs
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#contact">
+                            <img src="../../assets/images/icons/circle-button.svg" alt="" class="nav-icon">
+                            Contact
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="project-hero-content">
+            <div class="project-hero-card">
+                <h2>Three decisions that shaped my game engine</h2>
+                <div class="project-tags">
+                    <div class="project-tag">C++</div>
+                    <div class="project-tag">DX12</div>
+                    <div class="project-tag">Architecture</div>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Published</span>
+                    <span class="info-separator"></span>
+                    <span class="info-value">28 December 2026</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Read time</span>
+                    <span class="info-separator"></span>
+                    <span class="info-value">~4 minutes</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <article class="post">
+        <section class="post-panel post-panel--lede">
+            <div class="post-panel-inner">
+                <p class="post-lede">
+                    Nox is a game engine I'm building in C++20 and Direct3D 12, with its own editor, for a third-person hack &amp; slash. Version 0.1.0 is the first public release. The first commit is from July 2026; the release followed in December.
+                </p>
+                <p>
+                    It is a learning project, so I could have written a list of features here. I'd rather show three decisions that ended up shaping the rest of the engine, and the bug that taught me the third one.
+                </p>
+            </div>
+        </section>
+
+        <section class="post-panel">
+            <div class="post-panel-inner">
+                <h2>1. The game is just another DLL</h2>
+                <p>
+                    Every subsystem in Nox is its own DLL behind a pure C++ interface: renderer, physics, scene, input, audio. The editor and the standalone game load them at runtime and only ever hold an interface pointer. Gameplay code follows the same rule and lives in <code>game.dll</code>.
+                </p>
+                <p>
+                    That lets me rebuild <code>game.dll</code> while the editor is running. The new DLL is loaded first, so a failed build leaves the running game alone. Nox then saves every game component to JSON by field name, swaps the DLLs and puts the values back. A field I just added gets its default, and one I removed is skipped.
+                </p>
+                <p>
+                    It only works because the engine knows what a component looks like. Every component is described once:
+                </p>
+                <div class="code-card">
+                    <div class="code-block">
+                        <button class="copy-code-button">Copy</button>
+                        <pre><code class="language-cpp">struct Health {
+    float current = 100.f;
+    float max     = 100.f;
+};
+NOX_COMPONENT(Health, "game.Health", current, max)</code></pre>
+                    </div>
+                </div>
+                <p>
+                    From that one line, the Inspector can draw it, the scene file can store it, and undo, Play mode and hot reload can handle it. Adding a component is adding one header. I don't touch the engine for it.
+                </p>
+                <p>
+                    The price is a strict boundary. No STL types and no exceptions may cross it, so interfaces pass plain structs, handles and pointers with a size. That feels old-fashioned next to modern C++, but it is what makes unloading a DLL in a running program safe.
+                </p>
+            </div>
+        </section>
+
+        <section class="post-panel">
+            <div class="post-panel-inner">
+                <h2>2. UUIDs on disk, handles at runtime</h2>
+                <p>
+                    Every asset has a permanent UUID, stored in a small <code>.meta</code> file next to the source and committed to Git. Scenes and materials refer to that UUID and never to a file path. I can rename or move a texture without breaking anything that uses it.
+                </p>
+                <p>
+                    While the engine runs, it uses something else: small handles such as <code>MeshHandle</code>. They are fast to look up, and they mean nothing outside the current run. A handle is never written to a file.
+                </p>
+                <table class="post-table">
+                    <thead>
+                        <tr>
+                            <td></td>
+                            <th scope="col">UUID</th>
+                            <th scope="col">Handle</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Lives in</th>
+                            <td>Files</td>
+                            <td>Memory</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Lasts</th>
+                            <td>Forever, also after a rename or move</td>
+                            <td>One run</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Changes when an asset reloads</th>
+                            <td>No</td>
+                            <td>Yes</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>
+                    The last row matters most. When I save a texture in an image editor, Nox cooks it again in the background, loads the new version and only then destroys the old one. The new version gets a new handle.
+                </p>
+                <p>
+                    So nothing is allowed to hold on to a texture handle. A material stores the UUIDs of its textures and looks up the handles on every draw. If a reload fails, the old version simply stays.
+                </p>
+            </div>
+        </section>
+
+        <section class="post-panel">
+            <div class="post-panel-inner">
+                <h2>3. Refuse to ship something broken</h2>
+                <p>
+                    Nox reads a file completely and checks it before it changes anything. A broken scene file gives an error and leaves the open scene as it was. You never end up with half a level.
+                </p>
+                <p>
+                    Packaging a game didn't follow that rule at first. While testing the demo as a packaged build, I found walls without textures. A material still pointed at the UUIDs of textures that no longer existed, and the packager had let that through.
+                </p>
+                <p>
+                    Repairing the material was the easy part. The real problem was that the tool knew something was missing and still made a package. A warning would have scrolled past, so I made it an error. Before it writes a single file, the packager now follows every reference from every scene. A missing one stops it, and the message says which entity and which field:
+                </p>
+                <div class="code-card">
+                    <div class="code-block">
+                        <button class="copy-code-button">Copy</button>
+                        <pre><code class="language-none">demos/demo_arena.noxscene: entity 'Wall' components.nox.Material.material: 5e66... is not an asset</code></pre>
+                    </div>
+                </div>
+                <p>
+                    Knowing every reference had a second use: only the assets that the scenes need go into the package. The packager also refuses an asset without a recorded origin and licence, so I can't ship something I'm not allowed to share by accident.
+                </p>
+            </div>
+        </section>
+
+        <section class="post-panel">
+            <div class="post-panel-inner">
+                <h2>What it can't do yet</h2>
+                <p>
+                    Nox runs on Windows with Direct3D 12 only. There are no transparent materials, particles or prefabs, and only the sun casts shadows. About 1,800 tests keep what is there working.
+                </p>
+                <p>
+                    Next, my own hack &amp; slash gets its own repository, so the engine has to work for a project outside its own folder. After that come a better material editor and prefabs.
+                </p>
+            </div>
+        </section>
+
+        <section class="post-panel">
+            <div class="post-panel-inner">
+                <h2>Try it</h2>
+                <p>
+                    Download the editor from the <a href="https://github.com/jMampaey/NOX_GameEngine/releases/latest" target="_blank" rel="noopener noreferrer">release page</a>, unzip it and run <code>editor.exe</code>. You need Windows and a Direct3D 12 graphics card, but nothing has to be built.
+                </p>
+                <p>
+                    The source is on <a href="https://github.com/jMampaey/NOX_GameEngine" target="_blank" rel="noopener noreferrer">GitHub</a> under the MIT licence, with a small arena as the sample project. Clone it with Git LFS, because GitHub's source zip leaves out the models and textures. The <a href="https://github.com/jMampaey/NOX_GameEngine/blob/main/documentation/engine_design.md" target="_blank" rel="noopener noreferrer">design document</a> describes every system, including the options I rejected.
+                </p>
+            </div>
+        </section>
+    </article>
+
+    <section class="contact noise-light" id="contact">
+        <div class="container">
+            <div class="contact-left col-6">
+                <h2 class="contact-heading">Feel free to reach out!</h2>
+            </div>
+            <div class="contact-right col-6">
+                <div class="contact-card">
+                    <h3 class="contact-name">Jesse Mampaey</h3>
+                    <div class="contact-divider"></div>
+                    <p class="contact-email">jesse.mampaey@gmail.com</p>
+                    <p class="contact-location">Based in The Netherlands & available worldwide</p>
+                    <div class="contact-links">
+                        <a href="https://github.com/jMampaey" class="contact-link">
+                            <img src="../../assets/images/icons/x-button.svg" alt="" class="contact-icon">
+                            Github
+                        </a>
+                        <a href="https://www.linkedin.com/in/jessemampaey/" class="contact-link">
+                            <img src="../../assets/images/icons/square-button.svg" alt="" class="contact-icon">
+                            LinkedIn
+                        </a>
+                        <a href="mailto:jesse.mampaey@gmail.com" class="contact-link">
+                            <img src="../../assets/images/icons/triangle-button.svg" alt="" class="contact-icon">
+                            Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <span class="footer-copyright">© 2026 Jesse Mampaey</span>
+            <span class="footer-credit">Web design by <a href="https://design-on.online" class="footer-link">design-on.online</a></span>
+            <a href="../../privacy.html" class="footer-link">Privacy statement</a>
+        </div>
+    </footer>
+
+    <script src="../../assets/vendor/prism/prism-core.min.js"></script>
+    <script src="../../assets/vendor/prism/prism-clike.min.js"></script>
+    <script src="../../assets/vendor/prism/prism-c.min.js"></script>
+    <script src="../../assets/vendor/prism/prism-cpp.min.js"></script>
+    <script src="../../js/main.js"></script>
+</body>
+
+</html>

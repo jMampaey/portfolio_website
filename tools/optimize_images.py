@@ -34,6 +34,8 @@ MAX_WIDTH_OVERRIDES = {
     "images/thumbnails/project-template-image.png": 1000,
     # Full-bleed showcase image, can be shown at full viewport width.
     "images/projects/whoop/asset_browser.png": 2264,
+    # Full-bleed post hero with small editor text.
+    "images/blog/nox/three-decisions-that-shaped-my-game-engine/hero.png": 2560,
 }
 
 WEBP_QUALITY = 82
@@ -82,7 +84,10 @@ def update_html():
 
         def rewrite(match):
             tag = match.group(0)
-            src = SRC_ATTR.search(tag).group(1)
+            src = SRC_ATTR.search(tag)
+            if src is None:
+                return tag  # "<img>" mentioned in a comment
+            src = src.group(1)
             if not src.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
                 return tag  # SVG icons are already tiny
 

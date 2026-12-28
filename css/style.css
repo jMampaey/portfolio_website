@@ -606,6 +606,20 @@ body.show-grid .debug-grid::after {
     padding: 60px 52px;
 }
 
+/* For bright hero images: keeps the menu and the title readable */
+.project-hero--bright::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 200px;
+    background: linear-gradient(rgba(0, 48, 57, 0.85), rgba(0, 48, 57, 0));
+    pointer-events: none;
+}
+
+.project-hero--bright .project-hero-card {
+    background-color: rgba(0, 48, 57, 0.75);
+}
+
 .project-hero-card h2 {
     font-family: var(--font-secondary);
     font-size: 3.2rem;
@@ -894,6 +908,39 @@ body.show-grid .debug-grid::after {
 
 .post-panel .select-project-button {
     align-self: flex-start;
+}
+
+.post-panel p a {
+    color: var(--light-orange);
+    text-underline-offset: 4px;
+}
+
+.post-panel p a:hover {
+    color: var(--cta-orange);
+}
+
+.post-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-primary);
+    font-size: 1.8rem;
+    line-height: 2.6rem;
+    text-align: left;
+    color: var(--lightest-orange);
+}
+
+.post-table th,
+.post-table td {
+    padding: 14px 24px 14px 0;
+    border-bottom: 1px solid var(--green);
+    vertical-align: top;
+    font-weight: 400;
+}
+
+.post-table thead th {
+    font-family: var(--font-secondary);
+    font-weight: 700;
+    color: var(--light-orange);
 }
 
 /* "The takeaway": arrow + label on the left, green box on the right */
@@ -1198,6 +1245,21 @@ body.show-grid .debug-grid::after {
 .code-line {
     display: block;
     counter-increment: line-counter;
+}
+
+/* Plain text, such as an error message, wraps instead of scrolling */
+.code-block pre code.language-none {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.language-none .code-line {
+    padding-left: 4rem;
+    text-indent: -4rem;
+}
+
+.language-none .code-line::before {
+    text-indent: 0;
 }
 
 .code-line::before {
@@ -2395,7 +2457,12 @@ body.show-grid .debug-grid::after {
 
     .blog-cards {
         flex-direction: column;
+        flex-wrap: nowrap;
         gap: 32px;
+    }
+
+    .blog-card {
+        flex: none;
     }
 
     .blog-card-thumbnail {

@@ -3,6 +3,9 @@
 Usage (from the repo root):
     python tools/new_blog_post.py "Post Title" --summary "One sentence hook." --tags "C++,Animation"
 
+Add --folder nox to put the post in a subfolder (blog/nox/<slug>.html) together with
+other posts about the same project. Its images then go in images/blog/nox/<slug>/.
+
 What it does:
   1. Creates blog/<slug>.html from tools/blog_post_template.html, with the title,
      date, tags, summary and read-time estimate filled in.
@@ -70,6 +73,8 @@ def main():
     parser = argparse.ArgumentParser(description="Scaffold a new blog post.")
     parser.add_argument("title", help="Post title, e.g. \"Root Motion Extraction\"")
     parser.add_argument("--slug", help="URL slug; derived from the title if omitted")
+    parser.add_argument("--folder", default="",
+                         help="Subfolder of blog/ for related posts, e.g. \"nox\"; omit for none")
     parser.add_argument("--summary", default="One-sentence hook for this post.",
                          help="Short hook used in the card description and meta description")
     parser.add_argument("--tags", default="C++",
@@ -79,8 +84,10 @@ def main():
     args = parser.parse_args()
 
     slug = args.slug or slugify(args.title)
-    post_path = ROOT / "blog" / f"{slug}.html"
-    image_dir = ROOT / "source-assets" / "images" / "blog" / slug
+    folder = slugify(args.folder)
+    post_ref = f"{folder}/{slug}" if folder else slug  # path below blog/ and images/blog/
+    post_path = ROOT / "blog" / f"{post_ref}.html"
+    image_dir = ROOT / "source-assets" / "images" / "blog" / post_ref
 
     if post_path.exists():
         raise SystemExit(f"{post_path} already exists - pick a different title or pass --slug.")
@@ -98,11 +105,14 @@ def main():
 
     replacements = {
         "{{TITLE}}": args.title,
-        "{{SLUG}}": slug,
+        "{{SLUG}}": post_ref,
         "{{DATE}}": publish_date,
         "{{READ_TIME}}": str(args.read_time),
         "{{SUMMARY}}": args.summary,
     }
+    if folder:
+        # One level deeper, so relative links need an extra "../".
+        template = template.replace('"../', '"../../')
     for placeholder, value in replacements.items():
         template = template.replace(placeholder, value)
 
@@ -115,7 +125,7 @@ def main():
     card = f"""
                 <div class="blog-card">
                     <div class="blog-card-thumbnail">
-                        <img src="assets/images/blog/{slug}/hero.png" alt="{args.title} thumbnail">
+                        <img src="assets/images/blog/{post_ref}/hero.png" alt="{args.title} thumbnail">
                     </div>
                     <div class="blog-card-body">
                         <span class="blog-card-meta">{publish_date} &middot; ~{args.read_time} min read</span>
@@ -124,7 +134,7 @@ def main():
                             {build_card_tags_html(tags)}
                         </div>
                         <p class="blog-card-description">{args.summary}</p>
-                        <a href="blog/{slug}.html" class="blog-select-btn">
+                        <a href="blog/{post_ref}.html" class="blog-select-btn">
                             Select
                         </a>
                     </div>
@@ -141,8 +151,8 @@ def main():
     print(f"Added a card for it to {BLOG_INDEX.name}")
     print()
     print("Next steps:")
-    print(f"  1. Write the post content in blog/{slug}.html")
-    print(f"  2. Add images to source-assets/images/blog/{slug}/ (hero.png at minimum)")
+    print(f"  1. Write the post content in blog/{post_ref}.html")
+    print(f"  2. Add images to source-assets/images/blog/{post_ref}/ (hero.png at minimum)")
     print("  3. Run: python tools/optimize_images.py")
     print("  4. Optionally feature it on the homepage: copy its <div class=\"blog-card\"> block")
     print("     from blog.html into the BLOG CARDS section of index.html")

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 401 122" width="401" height="122" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+  <g fill="#fff" stroke="#000">
+    <rect x="10.5" y="21.5" width="120" height="60" rx="9"/>
+    <rect x="270.5" y="21.5" width="120" height="60" rx="9"/>
+    <path d="M130.5 36.5H264M270.5 66.5H137" fill="none"/>
+  </g>
+  <path d="M270.5 36.5l-8-4 2 4-2 4zM130.5 66.5l8-4-2 4 2 4z"/>
+  <g font-size="12">
+    <text x="70.5" y="55.5">Game Engine</text>
+    <text x="330.5" y="55.5">BlendMotion</text>
+  </g>
+  <g font-size="16">
+    <text x="200.5" y="28.5">Evaluate</text>
+    <text x="200.5" y="87.5">Transformed</text>
+    <text x="200.5" y="107.5">bones</text>
+  </g>
+</svg>

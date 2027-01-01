@@ -144,7 +144,7 @@ animator.boneMatrices = result.boneMatrices;</code></pre>
                     BlendMotion is pure animation mathematics: skeletons, poses, blending algorithms, and state machines. No OpenGL, no file handling, no engine components. The game engine handles everything else - loading GLTF files, managing ‘Animator’ components, rendering debug visualizations, handling input - and uses BlendMotion as a library, just like it uses GLM for math or EnTT for the ECS.
                 </p>
                 <figure>
-                    <img class="post-inline-diagram" src="../assets/images/blog/animation-blending/architecture-diagram.webp" alt="Diagram showing the game engine calling Evaluate on BlendMotion, which returns transformed bones" width="401" height="122" loading="lazy" decoding="async">
+                    <img class="post-inline-diagram" src="../assets/images/blog/animation-blending/architecture-diagram.svg" alt="Diagram showing the game engine calling Evaluate on BlendMotion, which returns transformed bones" width="401" height="122" loading="lazy" decoding="async">
                     <figcaption>The engine calls Evaluate() on BlendMotion, which hands back transformed bones.</figcaption>
                 </figure>
                 <p>This separation paid immediate dividends:</p>
@@ -189,8 +189,8 @@ FinalPose = Blend(locomotionLayer, upperBodyLayer, masks);</code></pre>
                     </div>
                 </div>
                 <figure>
-                    <video loop muted playsinline poster="../assets/videos/projects/blendmotion/layeredmasks-poster.webp" preload="none" data-lazy-autoplay>
-                        <source src="../assets/videos/projects/blendmotion/layeredmasks-web.mp4" type="video/mp4">
+                    <video loop muted playsinline poster="../assets/videos/blog/animation-blending/layeredmasks-poster.webp" preload="none" data-lazy-autoplay>
+                        <source src="../assets/videos/blog/animation-blending/layeredmasks-web.mp4" type="video/mp4">
                     </video>
                     <figcaption>A weapon attaching to one of two sockets and triggering an attack, driven by the same layered state machine system.</figcaption>
                 </figure>
@@ -205,13 +205,13 @@ FinalPose = Blend(locomotionLayer, upperBodyLayer, masks);</code></pre>
             <div class="post-panel-inner">
                 <h2>Bone masking in action</h2>
                 <figure>
-                    <video loop muted playsinline poster="../assets/videos/projects/blendmotion/bonemasking-poster.webp" preload="none" data-lazy-autoplay>
-                        <source src="../assets/videos/projects/blendmotion/bonemasking-web.mp4" type="video/mp4">
+                    <video loop muted playsinline poster="../assets/videos/blog/animation-blending/bonemasking-poster.webp" preload="none" data-lazy-autoplay>
+                        <source src="../assets/videos/blog/animation-blending/bonemasking-web.mp4" type="video/mp4">
                     </video>
                     <figcaption>Locomotion and upper-body layers composed together, masked per bone.</figcaption>
                 </figure>
                 <p>
-                    Here the locomotion layer drives the legs and hips while a masked upper-body layer handles the weapon hold, evaluated independently and composed every frame. The mask simply ignores the bones the other layer owns, so the walk cycle still reads correctly underneath.
+                    Here the locomotion layer drives the legs and hips while a masked upper-body layer handles the aiming, evaluated independently and composed every frame. The mask simply ignores the bones the other layer owns, so the walk cycle still reads correctly underneath.
                 </p>
                 <p>
                     This architecture scaled beautifully. Need a character to run, aim, and react to damage? Three layers, three masks. Need weapon swapping mid-animation? Add a fourth layer that only affects the weapon hand. Each layer is independent - they don't know about each other, they just evaluate their state machines and output transforms.

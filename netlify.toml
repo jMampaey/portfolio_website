@@ -12,3 +12,14 @@
   to = "/404"
   status = 404
   force = true
+
+# giscus (the blog comments) loads its theme and font from this site, inside its own iframe
+[[headers]]
+  for = "/css/giscus-theme.css"
+  [headers.values]
+    Access-Control-Allow-Origin = "https://giscus.app"
+
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "https://giscus.app"

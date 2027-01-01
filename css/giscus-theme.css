@@ -1,0 +1,198 @@
+/* Site colors for the giscus comments (js/comments.js). giscus loads this file inside its
+   own iframe, so the variables and fonts from style.css are not available here.
+   Based on giscus's "noborder_dark" theme (MIT licence, GitHub Inc. and giscus). */
+@font-face {
+    font-family: 'Menlo';
+    src: url('../assets/fonts/Menlo-Regular.ttf') format('truetype');
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Source Code Pro';
+    src: url('../assets/fonts/SourceCodePro-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-display: swap;
+}
+
+main {
+    font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+    --color-btn-text: #FFF5E9;
+    --color-btn-bg: #2E7C70;
+    --color-btn-border: transparent;
+    --color-btn-shadow: none;
+    --color-btn-inset-shadow: none;
+    --color-btn-hover-bg: #37917F;
+    --color-btn-hover-border: transparent;
+    --color-btn-active-bg: #2E7C70;
+    --color-btn-active-border: #FFDBB1;
+    --color-btn-selected-bg: #2E7C70;
+    --color-btn-primary-text: #003039;
+    --color-btn-primary-bg: #FFDBB1;
+    --color-btn-primary-border: transparent;
+    --color-btn-primary-shadow: none;
+    --color-btn-primary-inset-shadow: none;
+    --color-btn-primary-hover-bg: #F3773B;
+    --color-btn-primary-hover-border: transparent;
+    --color-btn-primary-selected-bg: #F3773B;
+    --color-btn-primary-selected-shadow: none;
+    --color-btn-primary-disabled-text: rgba(0, 48, 57, 0.75);
+    --color-btn-primary-disabled-bg: rgba(255, 219, 177, 0.6);
+    --color-btn-primary-disabled-border: transparent;
+    --color-action-list-item-default-hover-bg: rgba(255, 245, 233, 0.12);
+    --color-segmented-control-bg: #003039;
+    --color-segmented-control-button-bg: #2E7C70;
+    --color-segmented-control-button-selected-border: #2E7C70;
+    --color-fg-default: #FFF5E9;
+    --color-fg-muted: rgba(255, 245, 233, 0.8);
+    --color-fg-subtle: rgba(255, 245, 233, 0.7);
+    --color-canvas-default: #04525C;
+    --color-canvas-overlay: #003039;
+    --color-canvas-inset: #003039;
+    --color-canvas-subtle: #04525C;
+    --color-border-default: #2E7C70;
+    --color-border-muted: rgba(46, 124, 112, 0.6);
+    --color-neutral-muted: rgba(255, 245, 233, 0.15);
+    --color-accent-fg: #FFDBB1;
+    --color-accent-emphasis: #FFDBB1;
+    --color-accent-muted: rgba(255, 219, 177, 0.5);
+    --color-accent-subtle: rgba(255, 219, 177, 0.15);
+    --color-success-fg: #7EE787;
+    --color-attention-fg: #FFDBB1;
+    --color-attention-muted: rgba(255, 219, 177, 0.4);
+    --color-attention-subtle: rgba(255, 219, 177, 0.15);
+    --color-danger-fg: #FF9C8F;
+    --color-danger-muted: rgba(255, 156, 143, 0.4);
+    --color-danger-subtle: rgba(255, 156, 143, 0.15);
+    --color-primer-shadow-inset: none;
+    --color-scale-gray-7: #04525C;
+    --color-scale-blue-8: #2E7C70;
+    --color-social-reaction-bg-hover: var(--color-scale-gray-7);
+    --color-social-reaction-bg-reacted-hover: var(--color-scale-blue-8);
+
+    /* Code in comments */
+    --color-prettylights-syntax-comment:#8b949e;
+    --color-prettylights-syntax-constant:#79c0ff;
+    --color-prettylights-syntax-entity:#d2a8ff;
+    --color-prettylights-syntax-storage-modifier-import:#c9d1d9;
+    --color-prettylights-syntax-entity-tag:#7ee787;
+    --color-prettylights-syntax-keyword:#ff7b72;
+    --color-prettylights-syntax-string:#a5d6ff;
+    --color-prettylights-syntax-variable:#ffa657;
+    --color-prettylights-syntax-brackethighlighter-unmatched:#f85149;
+    --color-prettylights-syntax-invalid-illegal-text:#f0f6fc;
+    --color-prettylights-syntax-invalid-illegal-bg:#8e1519;
+    --color-prettylights-syntax-carriage-return-text:#f0f6fc;
+    --color-prettylights-syntax-carriage-return-bg:#b62324;
+    --color-prettylights-syntax-string-regexp:#7ee787;
+    --color-prettylights-syntax-markup-list:#f2cc60;
+    --color-prettylights-syntax-markup-heading:#1f6feb;
+    --color-prettylights-syntax-markup-italic:#c9d1d9;
+    --color-prettylights-syntax-markup-bold:#c9d1d9;
+    --color-prettylights-syntax-markup-deleted-text:#ffdcd7;
+    --color-prettylights-syntax-markup-deleted-bg:#67060c;
+    --color-prettylights-syntax-markup-inserted-text:#aff5b4;
+    --color-prettylights-syntax-markup-inserted-bg:#033a16;
+    --color-prettylights-syntax-markup-changed-text:#ffdfb6;
+    --color-prettylights-syntax-markup-changed-bg:#5a1e02;
+    --color-prettylights-syntax-markup-ignored-text:#c9d1d9;
+    --color-prettylights-syntax-markup-ignored-bg:#1158c7;
+    --color-prettylights-syntax-meta-diff-range:#d2a8ff;
+    --color-prettylights-syntax-brackethighlighter-angle:#8b949e;
+    --color-prettylights-syntax-sublimelinter-gutter-mark:#484f58;
+    --color-prettylights-syntax-constant-other-reference-link:#a5d6ff;
+}
+
+/* Layout, to match the cards and buttons on the rest of the site. #__next is needed to win from giscus's own rules. */
+#__next .gsc-reactions-count,
+#__next .gsc-comments-count,
+#__next .gsc-replies-count,
+#__next .gsc-comment-author .link-primary,
+#__next .gsc-reply-author .link-primary,
+#__next .btn {
+    font-family: 'Source Code Pro', 'Menlo', monospace;
+    font-weight: 600;
+}
+
+#__next .gsc-reactions-count,
+#__next .gsc-comments-count,
+#__next .gsc-replies-count {
+    font-size: 18px;
+    color: #FFDBB1;
+}
+
+/* Reactions start at the left, like all other content */
+#__next .gsc-reactions-count {
+    text-align: left;
+}
+
+#__next .gsc-reactions .justify-center {
+    justify-content: flex-start;
+}
+
+/* Otherwise its left edge falls outside the iframe */
+#__next .gsc-reactions .gsc-reactions-popover {
+    inset-inline-start: 0;
+}
+
+#__next .gsc-reactions-count a,
+#__next .gsc-comments-count a {
+    color: #FFDBB1;
+}
+
+#__next .gsc-comment > div,
+#__next .gsc-comment-box {
+    border-color: transparent;
+    border-radius: 16px;
+}
+
+/* No overflow: hidden on the cards, because that would cut off the emoji menu */
+#__next .gsc-comment-box-tabs {
+    border-bottom-color: transparent;
+    border-radius: 16px 16px 0 0;
+}
+
+#__next .gsc-comment .gsc-replies {
+    border-radius: 0 0 16px 16px;
+}
+
+#__next .gsc-reply-box {
+    border-radius: 0 0 16px 16px;
+}
+
+#__next .gsc-comment-content,
+#__next .gsc-reply-content,
+#__next .gsc-comment-box-preview {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+#__next .gsc-comment-box-textarea {
+    font-size: 16px;
+    line-height: 24px;
+    padding: 16px;
+    border-color: transparent;
+    border-radius: 12px 12px 0 0;
+}
+
+#__next .gsc-comment-box-textarea-extras {
+    border-color: transparent;
+    border-radius: 0 0 12px 12px;
+}
+
+#__next .gsc-comment-box-tabs button {
+    border-color: transparent;
+    border-radius: 8px;
+}
+
+#__next .gsc-comment-box-tabs button.color-bg-canvas {
+    background-color: #003039;
+}
+
+#__next .btn {
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+#__next .gsc-comment-box-buttons .btn {
+    padding: 8px 20px;
+}

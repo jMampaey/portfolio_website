@@ -788,6 +788,22 @@ body.show-grid .debug-grid::after {
     background-color: var(--darkest-green);
 }
 
+/* Always the darkest green, because the comment cards (giscus-theme.css) are dark green */
+.post-panel[data-comments] {
+    background-color: var(--darkest-green);
+}
+
+.post-panel .comments-note,
+.post-panel .comments-note a {
+    font-size: 1.4rem;
+    line-height: 2rem;
+    color: rgba(255, 245, 233, 0.65); /* --lightest-orange at 65% */
+}
+
+.post-panel .comments-note a:hover {
+    color: var(--light-orange);
+}
+
 .post-panel.post-panel--lede {
     background-color: var(--green);
 }
@@ -875,7 +891,6 @@ body.show-grid .debug-grid::after {
 }
 
 .post-panel .post-inline-diagram {
-    max-width: 480px;
     background-color: var(--white);
     padding: 24px;
 }

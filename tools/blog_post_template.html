@@ -219,6 +219,16 @@ int Example() {
                 </a>
             </div>
         </section>
+
+        <!-- Comments (js/comments.js). Hidden until giscus is set up there. data-term links
+             this post to its discussion on GitHub: never change it once the post is live. -->
+        <section class="post-panel" data-comments hidden>
+            <div class="post-panel-inner">
+                <h2>Comments</h2>
+                <div class="giscus" id="comments" data-term="{{SLUG}}"></div>
+                <p class="comments-note">Comments are stored on GitHub and shown by giscus. <a href="../privacy.html">Privacy statement</a></p>
+            </div>
+        </section>
     </article>
 
     <section class="contact noise-light" id="contact">
@@ -265,6 +275,7 @@ int Example() {
     <script src="../assets/vendor/prism/prism-c.min.js"></script>
     <script src="../assets/vendor/prism/prism-cpp.min.js"></script>
     <script src="../js/main.js"></script>
+    <script src="../js/comments.js"></script>
 </body>
 
 </html>
